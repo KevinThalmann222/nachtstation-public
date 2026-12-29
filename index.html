@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="de">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#111612" />
+    <title>Nachtstation – Die Ankunft</title>
+  </head>
+  <body>
+    <main id="game" aria-label="Nachtstation"></main>
+    <section id="menu" aria-labelledby="title">
+      <div class="panel">
+        <p class="chapter">Kapitel 01 / Die Ankunft</p>
+        <h1 id="title">Nachtstation</h1>
+        <p class="description">Der Strom läuft noch. Auf der Station hätte seit Jahren niemand mehr sein sollen.</p>
+        <button id="start" disabled>Flur wird geladen …</button>
+        <p id="status" role="status"></p>
+        <div class="graphics">
+          <label for="graphics">Grafikqualität</label>
+          <select id="graphics" disabled>
+            <option value="0">Niedrig</option>
+            <option value="1" selected>Mittel</option>
+            <option value="2">Hoch</option>
+            <option value="3">Ultra</option>
+          </select>
+        </div>
+        <p id="graphics-status" role="status"></p>
+        <dl>
+          <div><dt>WASD</dt><dd>Gehen</dd></div>
+          <div><dt>Maus</dt><dd>Umsehen</dd></div>
+          <div><dt>Shift / Strg</dt><dd>Rennen / Schleichen</dd></div>
+          <div><dt>F / Esc</dt><dd>Licht / Pause</dd></div>
+          <div><dt>E</dt><dd>Interagieren</dd></div>
+        </dl>
+      </div>
+    </section>
+    <div id="hud" hidden>
+      <span class="reticle" aria-hidden="true"></span>
+      <span class="door-prompt" id="door-prompt" hidden><kbd>E</kbd> Tür öffnen</span>
+      <span class="door-prompt" id="evidence-prompt" hidden><kbd>E</kbd><span></span></span>
+      <aside class="photo-panel" id="photo-panel" aria-labelledby="photo-title" hidden>
+        <img alt="Verblasstes Foto einer Frau am Fenster">
+        <div>
+          <p>Station 03 · Bett 04</p>
+          <h2 id="photo-title">Mara</h2>
+          <p class="handwritten">„Sie wartet immer noch am Fenster. Auch wenn das Bett leer ist.“</p>
+          <p>Auf der Rückseite klebt ein Personalschlüssel.</p>
+          <span><kbd>E</kbd> Foto wegstecken</span>
+        </div>
+      </aside>
+      <aside class="photo-panel roster-panel" id="roster-panel" aria-labelledby="roster-title" hidden>
+        <div>
+          <p>Station 03 · November</p>
+          <h2 id="roster-title">Dienstplan</h2>
+          <table aria-label="Auszug aus dem Dienstplan">
+            <tbody>
+              <tr><th scope="row">12.11.</th><td>Früh</td><td>Mara</td></tr>
+              <tr><th scope="row">13.11.</th><td>Spät</td><td>Mara</td></tr>
+              <tr><th scope="row">14.11.</th><td>Nacht</td><td><s>Mara</s></td></tr>
+              <tr><th scope="row">15.11.</th><td>Früh</td><td>—</td></tr>
+            </tbody>
+          </table>
+          <p class="handwritten">Band im Spind lassen.</p>
+          <span><kbd>E</kbd> Dienstplan zurücklegen</span>
+        </div>
+      </aside>
+      <p class="tape-subtitle" id="tape-subtitle" hidden></p>
+      <span class="indicator" id="archive-hint" hidden>Archiv B · Schrank 7</span>
+      <span class="indicator" id="staff-key" hidden>Personalschlüssel</span>
+      <span class="indicator" id="light-state">F · Licht an</span>
+    </div>
+    <script type="module" src="/src/main.ts"></script>
+  </body>
+</html>

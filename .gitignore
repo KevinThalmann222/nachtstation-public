@@ -1,0 +1,14 @@
+/node_modules/
+/dist/
+/blender/sources/
+/blender/library/
+/.firebase/
+/.projectatlas/
+__pycache__/
+*.log
+*.blend1
+.env
+.env.*
+!.env.example
+.DS_Store
+Thumbs.db

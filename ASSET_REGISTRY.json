@@ -1,0 +1,1940 @@
+[
+  {
+    "name": "Nachtstation – Flurgeometrie",
+    "authors": [
+      "Nachtstation"
+    ],
+    "source": "Projektinterner Blender-Export aus blender/scripts/build_corridor.py",
+    "license": "Projektinternes Original",
+    "attributionRequired": false,
+    "changes": "Flurarchitektur mit UVs, Türen, Kollisionsproxies und Positionsmarkern als GLB exportiert.",
+    "files": [
+      {
+        "path": "public/assets/models/corridor.glb"
+      }
+    ]
+  },
+  {
+    "name": "Concrete Wall 008",
+    "authors": [
+      "Charlotte Baglioni",
+      "Dario Barresi"
+    ],
+    "source": "https://polyhaven.com/a/concrete_wall_008",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Dateien lokal umbenannt. Kachelung, FarbtÃ¶nung und NormalstÃ¤rke werden zur Laufzeit gesetzt.",
+    "files": [
+      {
+        "path": "blender/sources/reserve/wall-diffuse.jpg",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_diff_1k.jpg"
+      },
+      {
+        "path": "blender/sources/reserve/wall-nor_gl.jpg",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_nor_gl_1k.jpg"
+      },
+      {
+        "path": "blender/sources/reserve/wall-rough.jpg",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_rough_1k.jpg"
+      },
+      {
+        "path": "blender/sources/reserve/wall-ao.jpg",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/1k/concrete_wall_008/concrete_wall_008_ao_1k.jpg"
+      }
+    ]
+  },
+  {
+    "name": "concrete_wall_008",
+    "authors": [
+      "Charlotte Baglioni",
+      "Dario Barresi"
+    ],
+    "source": "https://polyhaven.com/a/concrete_wall_008",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/wall-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-4096-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_diff_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-4096-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_nor_gl_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-4096-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_arm_4k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_disp_4k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "concrete_floor_damaged_01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/concrete_floor_damaged_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/floor-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-4096-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-4096-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-4096-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_arm_4k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_disp_4k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "worn_plaster_wall",
+    "authors": [
+      "Dario Barresi"
+    ],
+    "source": "https://polyhaven.com/a/worn_plaster_wall",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/plaster-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_disp_2k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "rusty_metal_03",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "https://polyhaven.com/a/rusty_metal_03",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/metal-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_disp_2k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fine_grained_wood",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/fine_grained_wood",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "blender/sources/reserve/wood-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_arm_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_arm_2k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "concrete_wall_008",
+    "authors": [
+      "Charlotte Baglioni",
+      "Dario Barresi"
+    ],
+    "source": "https://polyhaven.com/a/concrete_wall_008",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/wall-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_wall_008/concrete_wall_008_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-4096-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_diff_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-4096-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_nor_gl_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/wall-4096-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_arm_4k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_wall_008/concrete_wall_008_disp_4k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "concrete_floor_damaged_01",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/concrete_floor_damaged_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/floor-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/concrete_floor_damaged_01/concrete_floor_damaged_01_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-4096-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_diff_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-4096-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_nor_gl_4k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/floor-4096-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_arm_4k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/4k/concrete_floor_damaged_01/concrete_floor_damaged_01_disp_4k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "worn_plaster_wall",
+    "authors": [
+      "Dario Barresi"
+    ],
+    "source": "https://polyhaven.com/a/worn_plaster_wall",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/plaster-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/plaster-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/worn_plaster_wall/worn_plaster_wall_disp_2k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "rusty_metal_03",
+    "authors": [
+      "Amal Kumar"
+    ],
+    "source": "https://polyhaven.com/a/rusty_metal_03",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "public/assets/textures/pbr/metal-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_disp_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "public/assets/textures/pbr/metal-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_arm_2k.jpg",
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/rusty_metal_03/rusty_metal_03_disp_2k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "fine_grained_wood",
+    "authors": [
+      "Rob Tuytel"
+    ],
+    "source": "https://polyhaven.com/a/fine_grained_wood",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "KTX2 mit Mipmaps: ETC1S fÃ¼r Albedo, UASTC/Zstd fÃ¼r Normalen und Materialdaten. ARM und HÃ¶he in RGBA, 1K aus der 2K-Quelle.",
+    "files": [
+      {
+        "path": "blender/sources/reserve/wood-1024-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-1024-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-1024-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_arm_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-2048-color.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_diff_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-2048-normal.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_nor_gl_2k.jpg"
+        ]
+      },
+      {
+        "path": "blender/sources/reserve/wood-2048-surface.ktx2",
+        "download": [
+          "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/fine_grained_wood/fine_grained_wood_arm_2k.jpg"
+        ]
+      }
+    ]
+  },
+  {
+    "slug": "tactical-flashlight",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/tactical-flashlight/v1/lod0.glb",
+        "triangles": 8416,
+        "path": "blender/library/tactical-flashlight/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/tactical-flashlight/v1/lod2.glb",
+        "triangles": 293,
+        "path": "blender/library/tactical-flashlight/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/tactical-flashlight",
+    "dimensionsMeters": {
+      "x": 0.038,
+      "y": 0.038,
+      "z": 0.154
+    },
+    "name": "Tactical Flashlight"
+  },
+  {
+    "slug": "hospital-ward",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/hospital-ward/v2/lod0.glb",
+        "triangles": 40510,
+        "path": "blender/library/hospital-ward/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/hospital-ward/v2/lod2.glb",
+        "triangles": 5388,
+        "path": "blender/library/hospital-ward/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/hospital-ward",
+    "dimensionsMeters": {
+      "x": 8.2,
+      "y": 3.6,
+      "z": 6.162
+    },
+    "name": "Hospital Ward"
+  },
+  {
+    "slug": "abandoned-folding-wheelchair",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/abandoned-folding-wheelchair/v1/lod0.glb",
+        "triangles": 4768,
+        "path": "blender/library/abandoned-folding-wheelchair/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/abandoned-folding-wheelchair/v1/lod2.glb",
+        "triangles": 1552,
+        "path": "blender/library/abandoned-folding-wheelchair/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/abandoned-folding-wheelchair",
+    "dimensionsMeters": {
+      "x": 0.686,
+      "y": 0.998,
+      "z": 0.922
+    },
+    "name": "Abandoned Folding Wheelchair"
+  },
+  {
+    "slug": "abandoned-hospital-gurney",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/abandoned-hospital-gurney/v1/lod0.glb",
+        "triangles": 2202,
+        "path": "blender/library/abandoned-hospital-gurney/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/abandoned-hospital-gurney/v1/lod2.glb",
+        "triangles": 814,
+        "path": "blender/library/abandoned-hospital-gurney/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/abandoned-hospital-gurney",
+    "dimensionsMeters": {
+      "x": 0.747,
+      "y": 1.241,
+      "z": 2.021
+    },
+    "name": "Abandoned Hospital Gurney"
+  },
+  {
+    "slug": "abandoned-iv-stand",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/abandoned-iv-stand/v1/lod0.glb",
+        "triangles": 1300,
+        "path": "blender/library/abandoned-iv-stand/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/abandoned-iv-stand/v1/lod2.glb",
+        "triangles": 672,
+        "path": "blender/library/abandoned-iv-stand/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/abandoned-iv-stand",
+    "dimensionsMeters": {
+      "x": 0.589,
+      "y": 1.956,
+      "z": 0.631
+    },
+    "name": "Abandoned IV Stand"
+  },
+  {
+    "slug": "torn-hospital-privacy-screen",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/torn-hospital-privacy-screen/v1/lod0.glb",
+        "triangles": 9108,
+        "path": "blender/library/torn-hospital-privacy-screen/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/torn-hospital-privacy-screen/v1/lod2.glb",
+        "triangles": 1136,
+        "path": "blender/library/torn-hospital-privacy-screen/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/torn-hospital-privacy-screen",
+    "dimensionsMeters": {
+      "x": 1.736,
+      "y": 1.761,
+      "z": 0.312
+    },
+    "name": "Torn Hospital Privacy Screen"
+  },
+  {
+    "slug": "office-desk",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/office-desk/v2/lod0.glb",
+        "triangles": 9722,
+        "path": "blender/library/office-desk/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/office-desk/v2/lod2.glb",
+        "triangles": 1238,
+        "path": "blender/library/office-desk/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/office-desk",
+    "dimensionsMeters": {
+      "x": 1.4,
+      "y": 1.186,
+      "z": 0.7
+    },
+    "name": "Office Desk"
+  },
+  {
+    "slug": "office-chair",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/office-chair/v1/lod0.glb",
+        "triangles": 9287,
+        "path": "blender/library/office-chair/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/office-chair/v1/lod2.glb",
+        "triangles": 2521,
+        "path": "blender/library/office-chair/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/office-chair",
+    "dimensionsMeters": {
+      "x": 0.652,
+      "y": 1.133,
+      "z": 0.672
+    },
+    "name": "Office Chair"
+  },
+  {
+    "slug": "reception-desk",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/reception-desk/v2/lod0.glb",
+        "triangles": 32932,
+        "path": "blender/library/reception-desk/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/reception-desk/v2/lod2.glb",
+        "triangles": 7122,
+        "path": "blender/library/reception-desk/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/reception-desk",
+    "dimensionsMeters": {
+      "x": 6.951,
+      "y": 3.01,
+      "z": 6.235
+    },
+    "name": "Office Reception"
+  },
+  {
+    "slug": "office-desk-phone",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/office-desk-phone/v1/lod0.glb",
+        "triangles": 13476,
+        "path": "blender/library/office-desk-phone/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/office-desk-phone/v1/lod2.glb",
+        "triangles": 2530,
+        "path": "blender/library/office-desk-phone/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/office-desk-phone",
+    "dimensionsMeters": {
+      "x": 0.252,
+      "y": 0.104,
+      "z": 0.245
+    },
+    "name": "Office Desk Phone"
+  },
+  {
+    "slug": "hospital-corridor-kit",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/hospital-corridor-kit/v2/lod0.glb",
+        "triangles": 14654,
+        "path": "blender/library/hospital-corridor-kit/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/hospital-corridor-kit/v2/lod2.glb",
+        "triangles": 1528,
+        "path": "blender/library/hospital-corridor-kit/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/hospital-corridor-kit",
+    "dimensionsMeters": {
+      "x": 16.098,
+      "y": 3.6,
+      "z": 4.062
+    },
+    "name": "Hospital Corridor Kit"
+  },
+  {
+    "slug": "hospital-corridor-end-doors",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/hospital-corridor-end-doors/v1/lod0.glb",
+        "triangles": 4410,
+        "path": "blender/library/hospital-corridor-end-doors/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/hospital-corridor-end-doors/v1/lod2.glb",
+        "triangles": 814,
+        "path": "blender/library/hospital-corridor-end-doors/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/hospital-corridor-end-doors",
+    "dimensionsMeters": {
+      "x": 2.1,
+      "y": 3.6,
+      "z": 4.062
+    },
+    "name": "Hospital Corridor End with Double Doors"
+  },
+  {
+    "slug": "pressed-steel-convector-radiator",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/pressed-steel-convector-radiator/v1/lod0.glb",
+        "triangles": 454,
+        "path": "blender/library/pressed-steel-convector-radiator/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/pressed-steel-convector-radiator/v1/lod2.glb",
+        "triangles": 14,
+        "path": "blender/library/pressed-steel-convector-radiator/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/pressed-steel-convector-radiator",
+    "dimensionsMeters": {
+      "x": 1.13,
+      "y": 0.75,
+      "z": 0.145
+    },
+    "name": "Pressed Steel Convector Radiator"
+  },
+  {
+    "slug": "plaster-ceiling-panel-flush-light",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/plaster-ceiling-panel-flush-light/v1/lod0.glb",
+        "triangles": 578,
+        "path": "blender/library/plaster-ceiling-panel-flush-light/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/plaster-ceiling-panel-flush-light/v1/lod2.glb",
+        "triangles": 110,
+        "path": "blender/library/plaster-ceiling-panel-flush-light/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/plaster-ceiling-panel-flush-light",
+    "dimensionsMeters": {
+      "x": 2,
+      "y": 0.064,
+      "z": 2
+    },
+    "name": "Plaster Ceiling Panel with Flush Light"
+  },
+  {
+    "slug": "stainless-wall-hand-sink",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/stainless-wall-hand-sink/v1/lod0.glb",
+        "triangles": 1388,
+        "path": "blender/library/stainless-wall-hand-sink/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/stainless-wall-hand-sink/v1/lod2.glb",
+        "triangles": 362,
+        "path": "blender/library/stainless-wall-hand-sink/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/stainless-wall-hand-sink",
+    "dimensionsMeters": {
+      "x": 0.43,
+      "y": 0.707,
+      "z": 0.4
+    },
+    "name": "Stainless Wall Hand Sink"
+  },
+  {
+    "slug": "round-brass-mirror",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/round-brass-mirror/v1/lod0.glb",
+        "triangles": 764,
+        "path": "blender/library/round-brass-mirror/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/round-brass-mirror/v1/lod2.glb",
+        "triangles": 124,
+        "path": "blender/library/round-brass-mirror/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/round-brass-mirror",
+    "dimensionsMeters": {
+      "x": 0.716,
+      "y": 0.716,
+      "z": 0.04
+    },
+    "name": "Round Brass Mirror"
+  },
+  {
+    "slug": "white-light-switch",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek. LOD2 in Blender mit normalisiertem Ursprung als Meshopt/WebP-GLB exportiert.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/white-light-switch/v1/lod0.glb",
+        "triangles": 850,
+        "path": "blender/library/white-light-switch/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/white-light-switch/v1/lod2.glb",
+        "triangles": 306,
+        "path": "blender/library/white-light-switch/lod2.glb"
+      },
+      {
+        "path": "public/assets/models/light-switch.glb",
+        "download": "https://tevy.dev/models/white-light-switch/v1/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/white-light-switch",
+    "dimensionsMeters": {
+      "x": 0.086,
+      "y": 0.086,
+      "z": 0.02
+    },
+    "name": "White Light Switch"
+  },
+  {
+    "slug": "white-data-outlet",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/white-data-outlet/v1/lod0.glb",
+        "triangles": 260,
+        "path": "blender/library/white-data-outlet/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/white-data-outlet/v1/lod2.glb",
+        "triangles": 100,
+        "path": "blender/library/white-data-outlet/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/white-data-outlet",
+    "dimensionsMeters": {
+      "x": 0.086,
+      "y": 0.086,
+      "z": 0.011
+    },
+    "name": "White Data Outlet"
+  },
+  {
+    "slug": "steam-pipe-run",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/steam-pipe-run/v1/lod0.glb",
+        "triangles": 4032,
+        "path": "blender/library/steam-pipe-run/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/steam-pipe-run/v1/lod2.glb",
+        "triangles": 864,
+        "path": "blender/library/steam-pipe-run/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/steam-pipe-run",
+    "dimensionsMeters": {
+      "x": 3.355,
+      "y": 2.02,
+      "z": 0.35
+    },
+    "name": "Steam Pipe Run"
+  },
+  {
+    "slug": "louvred-wall-vent",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek. LOD2 in Blender auf 0,54 m Breite skaliert und als Meshopt/WebP-GLB exportiert.",
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://tevy.dev/models/louvred-wall-vent/v1/lod0.glb",
+        "triangles": 876,
+        "path": "blender/library/louvred-wall-vent/lod0.glb"
+      },
+      {
+        "download": "https://tevy.dev/models/louvred-wall-vent/v1/lod2.glb",
+        "triangles": 156,
+        "path": "blender/library/louvred-wall-vent/lod2.glb"
+      },
+      {
+        "path": "public/assets/models/wall-vent.glb",
+        "download": "https://tevy.dev/models/louvred-wall-vent/v1/lod2.glb"
+      }
+    ],
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "source": "https://tevy.dev/models/louvred-wall-vent",
+    "dimensionsMeters": {
+      "x": 1.14,
+      "y": 0.663,
+      "z": 0.187
+    },
+    "name": "Louvred Wall Vent"
+  },
+  {
+    "source": "https://tevy.dev/models/abandoned-hospital-set",
+    "attributionRequired": false,
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "dimensionsMeters": {
+      "x": 7.9,
+      "y": 1.958,
+      "z": 2.021
+    },
+    "slug": "abandoned-hospital-set",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "files": [
+      {
+        "triangles": 19702,
+        "download": "https://tevy.dev/models/abandoned-hospital-set/v1/lod0.glb",
+        "path": "blender/library/abandoned-hospital-set/lod0.glb"
+      },
+      {
+        "triangles": 5686,
+        "download": "https://tevy.dev/models/abandoned-hospital-set/v1/lod2.glb",
+        "path": "blender/library/abandoned-hospital-set/lod2.glb"
+      }
+    ],
+    "name": "Abandoned Hospital Set"
+  },
+  {
+    "source": "https://tevy.dev/models/tipped-over-steel-cabinet",
+    "attributionRequired": false,
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "dimensionsMeters": {
+      "x": 1.126,
+      "y": 0.42,
+      "z": 1.8
+    },
+    "slug": "tipped-over-steel-cabinet",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "files": [
+      {
+        "triangles": 1060,
+        "download": "https://tevy.dev/models/tipped-over-steel-cabinet/v1/lod0.glb",
+        "path": "blender/library/tipped-over-steel-cabinet/lod0.glb"
+      },
+      {
+        "triangles": 880,
+        "download": "https://tevy.dev/models/tipped-over-steel-cabinet/v1/lod2.glb",
+        "path": "blender/library/tipped-over-steel-cabinet/lod2.glb"
+      }
+    ],
+    "name": "Tipped-Over Steel Cabinet"
+  },
+  {
+    "source": "https://tevy.dev/models/fire-extinguisher",
+    "attributionRequired": false,
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "dimensionsMeters": {
+      "x": 0.256,
+      "y": 0.53,
+      "z": 0.166
+    },
+    "slug": "fire-extinguisher",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "files": [
+      {
+        "triangles": 16178,
+        "download": "https://tevy.dev/models/fire-extinguisher/v1/lod0.glb",
+        "path": "blender/library/fire-extinguisher/lod0.glb"
+      },
+      {
+        "triangles": 1297,
+        "download": "https://tevy.dev/models/fire-extinguisher/v1/lod2.glb",
+        "path": "blender/library/fire-extinguisher/lod2.glb"
+      }
+    ],
+    "name": "Fire Extinguisher"
+  },
+  {
+    "source": "https://tevy.dev/models/lying-book-stack",
+    "attributionRequired": false,
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "dimensionsMeters": {
+      "x": 0.209,
+      "y": 0.093,
+      "z": 0.158
+    },
+    "slug": "lying-book-stack",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "files": [
+      {
+        "triangles": 600,
+        "download": "https://tevy.dev/models/lying-book-stack/v1/lod0.glb",
+        "path": "blender/library/lying-book-stack/lod0.glb"
+      },
+      {
+        "triangles": 320,
+        "download": "https://tevy.dev/models/lying-book-stack/v1/lod2.glb",
+        "path": "blender/library/lying-book-stack/lod2.glb"
+      },
+      {
+        "path": "public/assets/models/staff-room.glb"
+      }
+    ],
+    "name": "Lying Book Stack"
+  },
+  {
+    "source": "https://tevy.dev/models/waste-bin",
+    "attributionRequired": false,
+    "authors": [
+      "tevy"
+    ],
+    "license": "CC0-1.0",
+    "dimensionsMeters": {
+      "x": 0.43,
+      "y": 1.235,
+      "z": 0.498
+    },
+    "slug": "waste-bin",
+    "changes": "Originaldateien mit LOD0 und LOD2 in der Blender-Bibliothek.",
+    "files": [
+      {
+        "triangles": 2100,
+        "download": "https://tevy.dev/models/waste-bin/v1/lod0.glb",
+        "path": "blender/library/waste-bin/lod0.glb"
+      },
+      {
+        "triangles": 250,
+        "download": "https://tevy.dev/models/waste-bin/v1/lod2.glb",
+        "path": "blender/library/waste-bin/lod2.glb"
+      }
+    ],
+    "name": "Public Waste Bin"
+  },
+  {
+    "changes": "2K-Originalmaps fÃ¼r die Blender-Bibliothek.",
+    "name": "Old Linoleum Flooring 01",
+    "authors": [
+      "Charlotte Baglioni"
+    ],
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_linoleum_flooring_01/old_linoleum_flooring_01_diff_2k.jpg",
+        "path": "blender/library/materials/old_linoleum_flooring_01/diffuse.jpg"
+      },
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_linoleum_flooring_01/old_linoleum_flooring_01_nor_gl_2k.jpg",
+        "path": "blender/library/materials/old_linoleum_flooring_01/nor_gl.jpg"
+      },
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_linoleum_flooring_01/old_linoleum_flooring_01_arm_2k.jpg",
+        "path": "blender/library/materials/old_linoleum_flooring_01/arm.jpg"
+      },
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/old_linoleum_flooring_01/old_linoleum_flooring_01_disp_2k.jpg",
+        "path": "blender/library/materials/old_linoleum_flooring_01/displacement.jpg"
+      }
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/old_linoleum_flooring_01"
+  },
+  {
+    "changes": "2K-Originalmaps fÃ¼r die Blender-Bibliothek.",
+    "name": "Tiled Floor 001",
+    "authors": [
+      "Rob Tuytel",
+      "Dimitrios Savva"
+    ],
+    "attributionRequired": false,
+    "files": [
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tiled_floor_001/tiled_floor_001_diffuse_2k.jpg",
+        "path": "blender/library/materials/tiled_floor_001/diffuse.jpg"
+      },
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tiled_floor_001/tiled_floor_001_nor_gl_2k.jpg",
+        "path": "blender/library/materials/tiled_floor_001/nor_gl.jpg"
+      },
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tiled_floor_001/tiled_floor_001_arm_2k.jpg",
+        "path": "blender/library/materials/tiled_floor_001/arm.jpg"
+      },
+      {
+        "download": "https://dl.polyhaven.org/file/ph-assets/Textures/jpg/2k/tiled_floor_001/tiled_floor_001_displacement_2k.jpg",
+        "path": "blender/library/materials/tiled_floor_001/displacement.jpg"
+      }
+    ],
+    "license": "CC0-1.0",
+    "source": "https://polyhaven.com/a/tiled_floor_001"
+  },
+  {
+    "authors": [
+      "Philip Modin"
+    ],
+    "name": "Phone Shop",
+    "files": [
+      {
+        "path": "blender/sources/reserve/phone-shop-1k.hdr",
+        "download": "https://dl.polyhaven.org/file/ph-assets/HDRIs/hdr/1k/phone_shop_1k.hdr"
+      }
+    ],
+    "license": "CC0-1.0",
+    "changes": "Lokal umbenannte HDRI-Datei, zur Laufzeit PMREM-gefiltert.",
+    "attributionRequired": false,
+    "source": "https://polyhaven.com/a/phone_shop"
+  },
+  {
+    "files": [
+      {
+        "download": "https://www.innerscene.com/api/library/retro-desktop-computer-with-13-in-crt-monitor-and-keyboard-0c2be430/download",
+        "path": "blender/library/retro-crt/lod0.glb"
+      }
+    ],
+    "license": "CC0-1.0",
+    "authors": [
+      "Innerscene"
+    ],
+    "attributionRequired": false,
+    "source": "https://www.innerscene.com/tools/library/3d-parts/retro-desktop-computer-with-13-in-crt-monitor-and-keyboard-0c2be430",
+    "name": "Retro desktop computer with 13 in CRT monitor and keyboard",
+    "changes": "UnverÃ¤nderte Originaldatei unter lokalem Dateinamen."
+  },
+  {
+    "files": [
+      {
+        "download": "https://www.innerscene.com/api/library/lockable-steel-filing-cabinet-with-glass-doors-787d3529/download",
+        "path": "blender/library/steel-filing-cabinet/lod0.glb"
+      }
+    ],
+    "license": "CC0-1.0",
+    "authors": [
+      "Innerscene"
+    ],
+    "attributionRequired": false,
+    "source": "https://www.innerscene.com/tools/library/3d-parts/lockable-steel-filing-cabinet-with-glass-doors-787d3529",
+    "name": "Lockable steel filing cabinet with glass doors",
+    "changes": "UnverÃ¤nderte Originaldatei unter lokalem Dateinamen."
+  },
+  {
+    "authors": [
+      "Atlas Kits"
+    ],
+    "changes": "Eingerichtete Station als Spielszene exportiert, Durchgang und KollisionskÃ¶rper angepasst, Texturen verkleinert und Meshopt/WebP verwendet. Zwei Rasterleuchten fÃ¼r den Flur mit 1K-WebP-Texturen exportiert.",
+    "source": "Vom Nutzer bereitgestellte F07-Archive in blender/sources; F07_Guide.pdf",
+    "name": "F07 â€“ Abandoned Hospital",
+    "license": "Laut F07_Guide.pdf: Fab Standard License (Fab), Royalty Free (andere Shops)",
+    "files": [
+      {
+        "sourceArchives": [
+          "blender/sources/F07_Blender.zip",
+          "blender/sources/F07_Textures_fab.zip"
+        ],
+        "path": "public/assets/models/f07-entrance.glb"
+      },
+      {
+        "path": "public/assets/models/corridor-troffer-lit.glb",
+        "sourceArchives": [
+          "blender/sources/F07_GLB.zip"
+        ],
+        "sourceMember": "glb/SM_F07_Light_Troffer_2x4_Flicker.glb"
+      },
+      {
+        "path": "public/assets/models/corridor-troffer-dead.glb",
+        "sourceArchives": [
+          "blender/sources/F07_GLB.zip"
+        ],
+        "sourceMember": "glb/SM_F07_Light_Troffer_2x4_Dead.glb"
+      }
+    ]
+  },
+  {
+    "name": "Wheelchair 01",
+    "authors": [
+      "Garreth Dean"
+    ],
+    "source": "https://polyhaven.com/a/wheelchair_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Aus dem bereitgestellten Archiv platziert und als gemeinsames Meshopt-GLB mit 1K-WebP-Texturen exportiert.",
+    "files": [
+      {
+        "path": "public/assets/models/ward-approach.glb",
+        "sourceArchives": [
+          "blender/sources/WEBGAME-HORROR_Krankenhaus_Assets.zip"
+        ],
+        "sourceMember": "horror_hospital/models/wheelchair_01.glb"
+      }
+    ]
+  },
+  {
+    "name": "Industrial Wall Lamp",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "https://polyhaven.com/a/industrial_wall_lamp",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Aus dem bereitgestellten Archiv platziert und als gemeinsames Meshopt-GLB mit 1K-WebP-Texturen exportiert.",
+    "files": [
+      {
+        "path": "public/assets/models/ward-approach.glb",
+        "sourceArchives": [
+          "blender/sources/WEBGAME-HORROR_Krankenhaus_Assets.zip"
+        ],
+        "sourceMember": "horror_hospital/models/industrial_wall_lamp.glb"
+      }
+    ]
+  },
+  {
+    "name": "Korean Fire Extinguisher 01",
+    "authors": [
+      "UM JOORIN"
+    ],
+    "source": "https://polyhaven.com/a/korean_fire_extinguisher_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Aus dem bereitgestellten Archiv platziert und als gemeinsames Meshopt-GLB mit 1K-WebP-Texturen exportiert.",
+    "files": [
+      {
+        "path": "public/assets/models/ward-approach.glb",
+        "sourceArchives": [
+          "blender/sources/WEBGAME-HORROR_Krankenhaus_Assets.zip"
+        ],
+        "sourceMember": "horror_hospital/models/korean_fire_extinguisher_01.glb"
+      }
+    ]
+  },
+  {
+    "name": "Small Plastic Torch",
+    "authors": [
+      "Abiyyu Panggalih"
+    ],
+    "source": "https://polyhaven.com/a/small_plastic_torch",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Getragenes Spielmodell als Meshopt-GLB mit 2K-WebP-Texturen exportiert.",
+    "files": [
+      {
+        "path": "public/assets/models/held-torch.glb",
+        "sourceArchives": [
+          "blender/sources/small_plastic_torch_4k.blend.zip"
+        ],
+        "sourceMember": "small_plastic_torch_4k.blend"
+      }
+    ]
+  },
+  {
+    "name": "Footsteps.mp3 – Sneakers auf Fliesen",
+    "authors": [
+      "kingsrow"
+    ],
+    "source": "https://freesound.org/people/kingsrow/sounds/150416/",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Sechs einzelne Auftritte aus der Aufnahme geschnitten, weich gefiltert, auf vergleichbare Lautheit gebracht und als Ogg Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/walk-1.ogg",
+        "download": "https://www.soundofyoutube.com/download/1835"
+      },
+      {
+        "path": "public/assets/audio/walk-2.ogg",
+        "download": "https://www.soundofyoutube.com/download/1835"
+      },
+      {
+        "path": "public/assets/audio/walk-3.ogg",
+        "download": "https://www.soundofyoutube.com/download/1835"
+      },
+      {
+        "path": "public/assets/audio/walk-4.ogg",
+        "download": "https://www.soundofyoutube.com/download/1835"
+      },
+      {
+        "path": "public/assets/audio/walk-5.ogg",
+        "download": "https://www.soundofyoutube.com/download/1835"
+      },
+      {
+        "path": "public/assets/audio/walk-6.ogg",
+        "download": "https://www.soundofyoutube.com/download/1835"
+      }
+    ]
+  },
+  {
+    "name": "Footsteps, Shoe on Concrete",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Sechs einzelne Auftritte aus der Aufnahme geschnitten, weich gefiltert, auf vergleichbare Lautheit gebracht und als Ogg Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/run-1.ogg",
+        "download": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html"
+      },
+      {
+        "path": "public/assets/audio/run-2.ogg",
+        "download": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html"
+      },
+      {
+        "path": "public/assets/audio/run-3.ogg",
+        "download": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html"
+      },
+      {
+        "path": "public/assets/audio/run-4.ogg",
+        "download": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html"
+      },
+      {
+        "path": "public/assets/audio/run-5.ogg",
+        "download": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html"
+      },
+      {
+        "path": "public/assets/audio/run-6.ogg",
+        "download": "https://bigsoundbank.com/footsteps-shoe-on-concrete-s0514.html"
+      }
+    ]
+  },
+  {
+    "name": "Man Breathing",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/man-breathing-s2195.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Sechs vollständige Atemzüge entrauscht, auf gleichmäßige Lautheit gebracht, rhythmisch geloopt und als Ogg Vorbis kodiert. Das Spiel passt das Atemtempo und den Pegel an die Belastung an.",
+    "files": [
+      {
+        "path": "public/assets/audio/breathing-loop.ogg",
+        "download": "https://bigsoundbank.com/man-breathing-s2195.html"
+      }
+    ]
+  },
+  {
+    "name": "Splash, small #4",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/splash-small-4-s1532.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Einzelnen Wasserspritzer geschnitten, gefiltert, normalisiert und als Ogg Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/splash-1.ogg",
+        "download": "https://bigsoundbank.com/splash-small-4-s1532.html"
+      }
+    ]
+  },
+  {
+    "name": "Splash, Small #1",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/splash-small-1-s1529.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Einzelnen Wasserspritzer geschnitten, gefiltert, normalisiert und als Ogg Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/splash-2.ogg",
+        "download": "https://bigsoundbank.com/splash-small-1-s1529.html"
+      }
+    ]
+  },
+  {
+    "name": "Switch #5",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/switch-5-s0321.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Zwei Schaltklicks isoliert, gefiltert, normalisiert und als Ogg Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/torch-on.ogg",
+        "download": "https://bigsoundbank.com/switch-5-s0321.html"
+      },
+      {
+        "path": "public/assets/audio/torch-off.ogg",
+        "download": "https://bigsoundbank.com/switch-5-s0321.html"
+      }
+    ]
+  },
+  {
+    "name": "Nachtstation – Hintergrundatmosphäre",
+    "authors": [
+      "Nachtstation / OpenAI Sound"
+    ],
+    "source": "Für dieses Projekt erzeugter Originalton",
+    "license": "Projektinterner Originalton",
+    "attributionRequired": false,
+    "changes": "Auf 37,05 Sekunden geloopt, tieffrequent gefiltert und als Stereo-Ogg kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/dread-loop.ogg"
+      }
+    ]
+  },
+  {
+    "name": "Flashing light bulb #1",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/flashing-light-bulb-1-s2143.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Einzelnen elektrischen Impuls geschnitten, gefiltert und für die positionsabhängige Wiedergabe als Mono-Ogg kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/lamp-flicker.ogg",
+        "download": "https://bigsoundbank.com/flashing-light-bulb-1-s2143.html"
+      }
+    ]
+  },
+  {
+    "name": "Door squeaks and rubs #2",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/door-squeaks-and-rubs-2-s1160.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Öffnungsgeräusch isoliert, an die Türanimation angepasst und als Mono-Ogg kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/ward-door-open.ogg",
+        "download": "https://bigsoundbank.com/door-squeaks-and-rubs-2-s1160.html"
+      }
+    ]
+  },
+  {
+    "name": "Zombie School Girl 01 – gerenderte Flurerscheinung",
+    "authors": [
+      "lambrador3d"
+    ],
+    "source": "https://www.cgtrader.com/free-3d-models/character/fantasy-character/zombie-school-girl-01",
+    "license": "CGTrader Royalty Free License (no AI), ausschließlich gerenderte Bilder",
+    "attributionRequired": false,
+    "changes": "Geliefertes Modell lokal in Blender in eine stehende Haltung gebracht und 18 transparente Einzelbilder mit kleinen Kopf- und Armbewegungen zu einem Spritebogen zusammengefügt. Nur gerenderte Bilder werden ausgeliefert.",
+    "files": [
+      {
+        "path": "public/assets/images/corridor-apparition.webp",
+        "download": "https://www.cgtrader.com/free-3d-models/character/fantasy-character/zombie-school-girl-01",
+        "sourceArchives": [
+          "blender/sources/ZOMBI/Blender.zip",
+          "blender/sources/ZOMBI/Textures.zip"
+        ]
+      }
+    ]
+  },
+  {
+    "name": "Horror Stinger 12.wav",
+    "authors": [
+      "F.M.Audio"
+    ],
+    "source": "https://freesound.org/people/F.M.Audio/sounds/614717/",
+    "license": "CC-BY-4.0",
+    "attributionRequired": true,
+    "attribution": "Horror Stinger 12.wav von F.M.Audio, Freesound, CC BY 4.0. Öffentliche Hörvorschau bearbeitet.",
+    "changes": "Offizielle HQ-Hörvorschau auf 1,74 Sekunden gekürzt, Nachhall ausgeblendet und als Mono-Ogg-Vorbis umkodiert. Auslösung mit dem ersten sichtbaren Bild der Flurerscheinung.",
+    "files": [
+      {
+        "path": "public/assets/audio/apparition-stinger.ogg",
+        "download": "https://cdn.freesound.org/previews/614/614717_7805242-hq.mp3"
+      }
+    ]
+  },
+  {
+    "name": "Paper",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/paper-s0785.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Papiergeräusch für das Rutschen hinter dem Monitor. Geschnitten, gefiltert und als Mono-Ogg-Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/photo-slide.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/0785.wav"
+      }
+    ]
+  },
+  {
+    "name": "Keys thrown on wood floors #1",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/keys-thrown-on-wood-floors-1-s0083.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Kurzer Metallschlag des Schlüssels beim Aufkommen des Fotos. Geschnitten, gefiltert und als Mono-Ogg-Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/photo-impact.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/0083.wav"
+      }
+    ]
+  },
+  {
+    "name": "Lock",
+    "authors": [
+      "Joseph SARDIN"
+    ],
+    "source": "https://bigsoundbank.com/lock-s0191.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Erste Schlossbewegung für die Personaltür. Geschnitten, gefiltert und als Mono-Ogg-Vorbis kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/staff-lock.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/0191.wav"
+      }
+    ]
+  },
+  {
+    "name": "Nachtstation – Schreckakzent und Spannung am Stationsbett",
+    "authors": ["Nachtstation / OpenAI Sound"],
+    "source": "Für dieses Projekt erzeugte Originalaufnahmen",
+    "license": "Projektinterner Originalton",
+    "attributionRequired": false,
+    "changes": "Einsatz bearbeitet, gefiltert, ausgeblendet und als räumlich abspielbare Mono-Ogg-Dateien exportiert.",
+    "files": [
+      { "path": "public/assets/audio/ward-monitor-stinger.ogg" },
+      { "path": "public/assets/audio/ward-monitor-tension.ogg" }
+    ]
+  },
+  {
+    "name": "Tall Locker Row",
+    "authors": [
+      "tevy"
+    ],
+    "source": "https://tevy.dev/models/locker-room-tall-lockers",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Spindgruppe platziert und um einen Regalboden für Rekorder und Dienstplan ergänzt. Gemeinsamer Export als Meshopt-GLB mit WebP.",
+    "files": [
+      {
+        "path": "blender/sources/staff-room/tall-lockers.glb",
+        "download": "https://tevy.dev/models/locker-room-tall-lockers/v1/lod0.glb"
+      },
+      {
+        "path": "public/assets/models/staff-room.glb"
+      }
+    ]
+  },
+  {
+    "name": "Cassette Player",
+    "authors": [
+      "Oday Abuzaeed"
+    ],
+    "source": "https://polyhaven.com/a/cassette_player",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "1K-glTF im Spind auf einem Regalboden liegend platziert. Gemeinsamer Export als Meshopt-GLB mit WebP.",
+    "files": [
+      {
+        "path": "blender/sources/staff-room/cassette-player/cassette_player_1k.gltf",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/cassette_player/cassette_player_1k.gltf",
+        "dependencies": "https://api.polyhaven.com/files/cassette_player"
+      },
+      {
+        "path": "public/assets/models/staff-room.glb"
+      }
+    ]
+  },
+  {
+    "name": "Metal Office Desk",
+    "authors": [
+      "Ulan Cabanilla"
+    ],
+    "source": "https://polyhaven.com/a/metal_office_desk",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "1K-glTF an der Rückwand ausgerichtet und mit einer vereinfachten Kollision versehen. Gemeinsamer Export als Meshopt-GLB mit WebP.",
+    "files": [
+      {
+        "path": "blender/sources/staff-room/metal-office-desk/metal_office_desk_1k.gltf",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_office_desk/metal_office_desk_1k.gltf",
+        "dependencies": "https://api.polyhaven.com/files/metal_office_desk"
+      },
+      {
+        "path": "public/assets/models/staff-room.glb"
+      }
+    ]
+  },
+  {
+    "name": "Painted Wooden Chair 01",
+    "authors": [
+      "Kuutti Siitonen"
+    ],
+    "source": "https://polyhaven.com/a/painted_wooden_chair_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Aus dem gelieferten Asset-Paket übernommen, Kollisionsbox ergänzt und auf 1K-Texturen reduziert. Gemeinsamer Export als Meshopt-GLB mit WebP.",
+    "files": [
+      {
+        "path": "blender/sources/staff-room/painted_wooden_chair_01.glb",
+        "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/2k/painted_wooden_chair_01/painted_wooden_chair_01_2k.gltf",
+        "sourceArchives": [
+          "blender/sources/WEBGAME-HORROR_Krankenhaus_Assets.zip"
+        ]
+      },
+      {
+        "path": "public/assets/models/staff-room.glb"
+      }
+    ]
+  },
+  {
+    "name": "Übergabe auf Kassette",
+    "authors": [
+      "Nachtstation / OpenAI Sound"
+    ],
+    "source": "Projektinterner Text und Aufnahme mit fiktiver Stimme",
+    "license": "Projektinterner Originalton",
+    "attributionRequired": false,
+    "changes": "Erste Aufnahme geschnitten, auf Bandfrequenzen gefiltert, mit leichtem Gleichlaufschwanken und Rauschen gemischt sowie als räumliches Mono-Ogg kodiert.",
+    "files": [
+      {
+        "path": "public/assets/audio/staff-tape.ogg"
+      }
+    ]
+  },
+  {
+    "name": "Patientenfoto Mara",
+    "authors": [
+      "Nachtstation / OpenAI ImageGen"
+    ],
+    "source": "Für dieses Projekt erzeugtes Porträt einer fiktiven Frau",
+    "license": "Projektinternes Original",
+    "attributionRequired": false,
+    "prompt": "Photorealistic natural. Fictional anonymous adult woman for a first-person horror game's archival patient photograph texture. Create only the photographic image edge to edge, portrait orientation. Waist-up analog snapshot, young adult woman around 30, dark shoulder-length hair, plain vintage charcoal cardigan, looking just to the side of camera with an unreadable expression. In the background a dim 1990s hospital window and out-of-focus institutional pale green wall. Desaturated, light faded silver grain, dim winter window daylight across face, realistic everyday unposed 35mm print aesthetic. Center face and shoulders with enough negative room. No text, no marks, no border, no brand, no other person, no horror makeup or gore.",
+    "changes": "Generiertes Bild auf 384 × 576 zugeschnitten und als WebP für die Spielwelt und die Fotoansicht exportiert.",
+    "files": [
+      {
+        "path": "public/assets/images/ward-photo.webp"
+      }
+    ]
+  }
+]

@@ -1,0 +1,118 @@
+:root {
+  color-scheme: dark;
+  font-family: system-ui, sans-serif;
+  color: #e6e5d6;
+  background: #111612;
+}
+* { box-sizing: border-box; }
+body { margin: 0; overflow: hidden; }
+[hidden] { display: none !important; }
+#game, #game canvas, #menu, #hud { position: fixed; inset: 0; }
+#game canvas { display: block; }
+#game canvas.free-look { cursor: crosshair; }
+#menu {
+  display: grid;
+  align-items: center;
+  overflow: auto;
+  padding: clamp(24px, 8vw, 125px);
+  background: linear-gradient(90deg, #090d0bf5, #090d0bce 31%, #090d0b18 78%);
+}
+.panel { width: min(100%, 560px); }
+.chapter, dt, .indicator {
+  font: 600 .75rem ui-monospace, Consolas, monospace;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+}
+.chapter { color: #e2b68a; }
+h1 {
+  font: 500 clamp(2.35rem, 8vw, 6rem)/.95 Georgia, serif;
+  letter-spacing: -.075em;
+  margin: 22px 0;
+  overflow-wrap: anywhere;
+}
+.description { max-width: 32ch; color: #c7c8b7; line-height: 1.65; }
+button {
+  margin-top: 18px;
+  padding: 14px 28px;
+  border: 1px solid #e8c49b;
+  background: #e8c49b;
+  color: #181510;
+  font: 700 .9rem system-ui, sans-serif;
+  cursor: pointer;
+}
+button:hover:enabled { background: #f7dbc0; }
+button:focus-visible { outline: 2px solid white; outline-offset: 5px; }
+button:disabled { opacity: .65; cursor: default; }
+#status:empty, #graphics-status:empty { display: none; }
+#status, #graphics-status { max-width: 42ch; color: #e8c49b; }
+.graphics { display: flex; align-items: center; gap: 12px; margin-top: 20px; color: #c7c8b7; font-size: .82rem; }
+.graphics select { background: #141a17; color: #e6e5d6; border: 1px solid #6f766b; padding: 6px 12px; }
+.graphics select:focus-visible { outline: 2px solid #e8c49b; outline-offset: 3px; }
+dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; max-width: 360px; margin: 38px 0 0; }
+dt { color: #e6e5d6; }
+dd { color: #a7ad9c; margin: 4px 0 0; font-size: .82rem; }
+#hud { pointer-events: none; }
+.reticle {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: #efead2a0;
+  transform: translate(-50%, -50%);
+}
+.indicator { position: absolute; bottom: 24px; right: 24px; color: #e6e5d6; text-shadow: 0 1px 5px black; }
+.door-prompt {
+  position: absolute;
+  top: calc(50% + 28px);
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 8px 11px;
+  border: 1px solid #ddd7bf52;
+  background: #101611ea;
+  color: #f0ecdd;
+  white-space: nowrap;
+  font-size: .86rem;
+}
+.door-prompt kbd { margin-right: 5px; font-size: .91rem; color: #edc49c; }
+#staff-key, #archive-hint { right: auto; left: 24px; color: #ebc491; }
+.photo-panel {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  transform: translate(-50%, -50%);
+  display: grid;
+  grid-template-columns: minmax(75px, 145px) 1fr;
+  gap: clamp(12px, 4vw, 24px);
+  align-items: center;
+  width: min(94vw, 460px);
+  padding: clamp(12px, 4vw, 24px);
+  border: 1px solid #c5aa7d;
+  color: #232017;
+  background: #d3bd96;
+  box-shadow: 0 12px 48px #000b;
+  font: .89rem/1.4 Georgia, serif;
+}
+.photo-panel img { width: 100%; aspect-ratio: 2 / 3; object-fit: cover; border: 4px solid #e8dcc5; background: #57574d; }
+.photo-panel h2 { margin: 0 0 .35em; font-weight: normal; }
+.photo-panel p { margin: 0 0 .75em; }
+.photo-panel .handwritten { font-style: italic; }
+.photo-panel kbd { padding: .1em .3em; border: 1px solid currentColor; }
+.roster-panel { display: block; width: min(94vw, 350px); }
+.roster-panel table { width: 100%; margin-bottom: 1em; border-collapse: collapse; }
+.roster-panel td, .roster-panel th { border-bottom: 1px solid #9a8567; padding: .45em .35em; text-align: left; }
+.roster-panel s { text-decoration-color: #772f28; text-decoration-thickness: 2px; }
+.tape-subtitle {
+  position: absolute;
+  bottom: 62px;
+  left: 50%;
+  width: max-content;
+  max-width: 90vw;
+  transform: translateX(-50%);
+  margin: 0;
+  padding: .45em .7em;
+  background: #101411ee;
+  color: #f0ecdd;
+  text-align: center;
+}
