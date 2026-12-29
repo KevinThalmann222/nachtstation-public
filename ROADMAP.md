@@ -8,6 +8,7 @@
   - [x] Stationsmonitor, fallendes Patientenfoto, Personalschlüssel und begehbare Personaltür.
   - [x] Personalraum mit Maras Spind, lesbarem Dienstplan und abspielbarer Kassette.
   - [x] Archiv B gegenüber dem Personalraum mit dreistelligem Rätsel und markiertem Schrank 7.
+  - [x] Begehbares Archiv mit Lesetisch, Aktenregalen und elektrisch verriegelter Schublade. Maras Akte ist nach der Stromrückkehr lesbar.
 - [ ] **0.5 · Horrorereignisse** – Ereignissystem, Lichtausfall und Erscheinung im Flur.
   - [x] Nach dem Archiv-Stromausfall rollt der Rollstuhl auf die Spielfigur zu. Das Licht kehrt nach dem Öffnen des Stromkastens und Zurücksetzen der Sicherung zurück.
 - [ ] **1.0 · Kapitel 1** – Vollständiger Ablauf und überprüfter Produktionsbuild.

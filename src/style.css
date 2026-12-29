@@ -91,6 +91,7 @@ dd { color: #a7ad9c; margin: 4px 0 0; font-size: .82rem; }
 .archive-panel { background: #232723; border-color: #676958; color: #ebe0c6; }
 .archive-order { font: .78rem ui-monospace, monospace; color: #b6ac8f; }
 .archive-panel output { display: block; font: 2.25rem ui-monospace, monospace; letter-spacing: .2em; margin: .4em 0; }
+.record-panel { background: #d3c09d; border-color: #968164; }
 .photo-panel h2 { margin: 0 0 .35em; font-weight: normal; }
 .photo-panel p { margin: 0 0 .75em; }
 .photo-panel .handwritten { font-style: italic; }

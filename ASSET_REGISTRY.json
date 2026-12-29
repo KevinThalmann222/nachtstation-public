@@ -1300,6 +1300,9 @@
       },
       {
         "path": "public/assets/models/staff-room.glb"
+      },
+      {
+        "path": "public/assets/models/archive-room.glb"
       }
     ],
     "name": "Lying Book Stack"
@@ -1328,6 +1331,9 @@
         "triangles": 250,
         "download": "https://tevy.dev/models/waste-bin/v1/lod2.glb",
         "path": "blender/library/waste-bin/lod2.glb"
+      },
+      {
+        "path": "public/assets/models/archive-room.glb"
       }
     ],
     "name": "Public Waste Bin"
@@ -1885,12 +1891,13 @@
     "source": "https://tevy.dev/models/locker-room-tall-lockers",
     "license": "CC0-1.0",
     "attributionRequired": false,
-    "changes": "Spindgruppe platziert und um einen Regalboden für Rekorder und Dienstplan ergänzt. Gemeinsamer Export als Meshopt-GLB mit WebP.",
+    "changes": "Spindgruppe im Personalraum um einen Regalboden ergänzt. Im Archiv zusätzlich als Aktenspinde platziert. Meshopt-GLB mit WebP.",
     "files": [
       {
         "path": "blender/sources/staff-room/tall-lockers.glb",
         "download": "https://tevy.dev/models/locker-room-tall-lockers/v1/lod0.glb"
       },
+      { "path": "public/assets/models/archive-room.glb" },
       {
         "path": "public/assets/models/staff-room.glb"
       }
@@ -1924,13 +1931,14 @@
     "source": "https://polyhaven.com/a/metal_office_desk",
     "license": "CC0-1.0",
     "attributionRequired": false,
-    "changes": "1K-glTF an der Rückwand ausgerichtet und mit einer vereinfachten Kollision versehen. Gemeinsamer Export als Meshopt-GLB mit WebP.",
+    "changes": "1K-glTF im Personalraum an der Rückwand und im Archiv als zentralen Lesetisch platziert, jeweils mit Kollisionsproxy. Meshopt-GLB mit WebP.",
     "files": [
       {
         "path": "blender/sources/staff-room/metal-office-desk/metal_office_desk_1k.gltf",
         "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/metal_office_desk/metal_office_desk_1k.gltf",
         "dependencies": "https://api.polyhaven.com/files/metal_office_desk"
       },
+      { "path": "public/assets/models/archive-room.glb" },
       {
         "path": "public/assets/models/staff-room.glb"
       }
@@ -1953,6 +1961,7 @@
           "blender/sources/WEBGAME-HORROR_Krankenhaus_Assets.zip"
         ]
       },
+      { "path": "public/assets/models/archive-room.glb" },
       {
         "path": "public/assets/models/staff-room.glb"
       }
@@ -1971,6 +1980,54 @@
       {
         "path": "public/assets/audio/staff-tape.ogg"
       }
+    ]
+  },
+  {
+    "name": "Desk Lamp Arm 01",
+    "authors": ["Kuutti Siitonen", "Yann Kervran"],
+    "source": "https://polyhaven.com/a/desk_lamp_arm_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Als Leselampe auf dem Archivtisch platziert. Diffusor und Spot reagieren auf den Stromzustand. 1K-Texturen als WebP im Meshopt-GLB.",
+    "files": [
+      { "path": "blender/sources/archive-room/desk-lamp/desk_lamp_arm_01_1k.gltf", "download": "https://dl.polyhaven.org/file/ph-assets/Models/gltf/1k/desk_lamp_arm_01/desk_lamp_arm_01_1k.gltf", "dependencies": "https://api.polyhaven.com/files/desk_lamp_arm_01" },
+      { "path": "public/assets/models/archive-room.glb" }
+    ]
+  },
+  {
+    "name": "Painted Bookshelf",
+    "authors": ["tevy"],
+    "source": "https://tevy.dev/models/bookshelf",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Dreimal mit leicht unterschiedlicher Ausrichtung als Aktenregal platziert und um Kollisionsproxies ergänzt.",
+    "files": [
+      { "path": "blender/sources/archive-room/painted-bookshelf.glb", "download": "https://tevy.dev/models/bookshelf/v1/lod0.glb" },
+      { "path": "public/assets/models/archive-room.glb" }
+    ]
+  },
+  {
+    "name": "Moving Boxes",
+    "authors": ["tevy"],
+    "source": "https://tevy.dev/models/cardboard-moving-boxes",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Als offene Übergabekartons neben den Regalen platziert, mit Kollisionsproxy.",
+    "files": [
+      { "path": "blender/sources/archive-room/moving-boxes.glb", "download": "https://tevy.dev/models/cardboard-moving-boxes/v1/lod0.glb" },
+      { "path": "public/assets/models/archive-room.glb" }
+    ]
+  },
+  {
+    "name": "Street Junction Cabinet",
+    "authors": ["tevy"],
+    "source": "https://tevy.dev/models/junction-cabinet",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Als separates Steuergehäuse neben Schrank 7 platziert. Originale Leuchtmaterialien deaktiviert, ein eigener aktiver Zustandsindikator befindet sich am Schrank.",
+    "files": [
+      { "path": "blender/sources/archive-room/junction-cabinet.glb", "download": "https://tevy.dev/models/junction-cabinet/v1/lod0.glb" },
+      { "path": "public/assets/models/archive-room.glb" }
     ]
   },
   {

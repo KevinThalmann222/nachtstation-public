@@ -5,6 +5,7 @@ import { createCorridorApparition } from './corridorApparition';
 import { createEntranceDoor, loadEntrance } from './entrance';
 import { createStaffDoor } from './staffDoor';
 import { createArchiveLock } from './archiveLock';
+import { createArchiveRoom } from './archiveRoom';
 import { createArchiveScare } from './archiveScare';
 import { createWheelchairScare } from './wheelchairScare';
 import { createPowerBox } from './powerBox';
@@ -38,6 +39,8 @@ const archivePanel = document.querySelector<HTMLElement>('#archive-panel')!;
 const archiveDigits = document.querySelector<HTMLElement>('#archive-digits')!;
 const archiveStatus = document.querySelector<HTMLElement>('#archive-status')!;
 const archiveHint = document.querySelector<HTMLElement>('#archive-hint')!;
+const archiveRecord = document.querySelector<HTMLElement>('#archive-record')!;
+const archiveNotice = document.querySelector<HTMLElement>('#archive-notice')!;
 const tapeSubtitle = document.querySelector<HTMLElement>('#tape-subtitle')!;
 
 async function initialize() {
@@ -73,7 +76,8 @@ async function initialize() {
   const archiveScare = createArchiveScare(scene, audio.archiveAftershock);
   const wheelchairScare = createWheelchairScare(world, level.wheelchair, audio.wheelchairMusic, audio.wheelchairCreak);
   const staffRoom = createStaffRoom(scene, level.staffRoom, camera, audio);
-  entrance.fixtures.push(staffRoom.fixture, archive.fixture);
+  const archiveRoom = createArchiveRoom(scene, level.archiveRoom, world, camera, audio);
+  entrance.fixtures.push(staffRoom.fixture, archive.fixture, ...archiveRoom.fixtures);
   const evidence = createWardEvidence(scene, world, entrance.room, camera, audio);
   photoPanel.querySelector<HTMLImageElement>('img')!.src = evidence.portrait;
   const lighting = await createLighting(scene, renderer, heldTorch.mount, level.fixtureMounts, entrance,
@@ -160,6 +164,8 @@ async function initialize() {
     active = false;
     pointerPosition = undefined;
     archivePanel.hidden = true;
+    archiveRecord.hidden = true;
+    archiveNotice.hidden = true;
     player.setActive(false);
     audio.setActive(false);
     menu.hidden = false;
@@ -188,7 +194,7 @@ async function initialize() {
   player.controls.addEventListener('lock', resume);
   player.controls.addEventListener('unlock', pause);
   canvas.addEventListener('pointermove', ({ clientX: x, clientY: y, pointerType }) => {
-    if (!freeLook || !active || !archivePanel.hidden || pointerType !== 'mouse') return;
+    if (!freeLook || !active || !archivePanel.hidden || !archiveRecord.hidden || pointerType !== 'mouse') return;
     if (pointerPosition) rotateView((x - pointerPosition.x) * .0026, (y - pointerPosition.y) * .0026);
     pointerPosition = { x, y };
   });
@@ -210,6 +216,14 @@ async function initialize() {
 
   window.addEventListener('keydown', event => {
     if (!active || event.repeat) return;
+    if (!archiveRecord.hidden) {
+      if (event.code === 'KeyE' || event.code === 'Escape') {
+        archiveRecord.hidden = true;
+        pointerPosition = undefined;
+        player.setActive(true);
+      }
+      return;
+    }
     if (!archivePanel.hidden) {
       if (event.code === 'KeyE' || event.code === 'Escape') closeArchive();
       else if (/^[0-9]$/.test(event.key)) {
@@ -271,6 +285,11 @@ async function initialize() {
         archiveDigits.textContent = '– – –';
         archiveStatus.textContent = 'Drei Ziffern eingeben.';
         player.setActive(false);
+      } else if (archiveRoom.action()) {
+        if (archiveRoom.interact(!lighting.isPowerOff()) === 'record') {
+          archiveRecord.hidden = false;
+          player.setActive(false);
+        }
       } else if (evidence.take()) {
         photoPanel.hidden = false;
         photoPocket.hidden = false;
@@ -308,7 +327,7 @@ async function initialize() {
     previous = time;
     if (frameSeconds <= 0) return;
     const dt = Math.min(frameSeconds, .05);
-    if (active && freeLook && pointerPosition && archivePanel.hidden) {
+    if (active && freeLook && pointerPosition && archivePanel.hidden && archiveRecord.hidden) {
       // The unbound cursor can keep turning near the viewport edges.
       rotateView(edgeTurn(pointerPosition.x, window.innerWidth) * dt * 2.15,
         edgeTurn(pointerPosition.y, window.innerHeight) * dt * 1.1);
@@ -320,6 +339,7 @@ async function initialize() {
       archiveDoor.update(dt);
       powerBox.update(dt);
       archiveScare.update(dt);
+      archiveRoom.update(dt, !lighting.isPowerOff());
     }
     const travelled = Math.hypot(camera.position.x - previousPosition.x, camera.position.z - previousPosition.z);
     previousPosition.copy(camera.position);
@@ -338,14 +358,18 @@ async function initialize() {
         ? evidence.hasKey() ? 'Personaltür aufschließen' : 'Personaltür · verschlossen'
         : archive.canReach() ? 'Zahlenschloss prüfen'
         : powerBox.canReach() && !powerBox.isOpen() ? 'Stromkasten öffnen'
-        : powerBox.canReach() && lighting.isPowerOff() ? 'Strom einschalten' : staffRoom.action();
-      evidencePrompt.hidden = !evidenceAction || !photoPanel.hidden || !rosterPanel.hidden || !archivePanel.hidden;
+        : powerBox.canReach() && lighting.isPowerOff() ? 'Strom einschalten' : archiveRoom.action() || staffRoom.action();
+      evidencePrompt.hidden = !evidenceAction || !photoPanel.hidden || !rosterPanel.hidden
+        || !archivePanel.hidden || !archiveRecord.hidden;
       if (evidenceAction && evidencePrompt.lastElementChild!.textContent !== evidenceAction) {
         evidencePrompt.lastElementChild!.textContent = evidenceAction;
       }
       const subtitle = staffRoom.subtitle();
-      tapeSubtitle.hidden = !subtitle;
+      const notice = archiveRoom.message();
+      tapeSubtitle.hidden = !subtitle || !!notice;
       if (tapeSubtitle.textContent !== subtitle) tapeSubtitle.textContent = subtitle;
+      archiveNotice.hidden = !notice;
+      if (archiveNotice.textContent !== notice) archiveNotice.textContent = notice;
       archiveHint.hidden = !staffRoom.hasArchiveClue();
       apparition.update(dt, camera, entranceDoor.isOpen());
       audio.updateBreathing(dt, speed);

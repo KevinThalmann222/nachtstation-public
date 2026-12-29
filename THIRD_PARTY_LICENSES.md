@@ -28,6 +28,10 @@ Für die Verwaltung enthält die Bibliothek außerdem den [Röhrencomputer](http
 
 Im Personalraum sind [Tall Locker Row](https://tevy.dev/models/locker-room-tall-lockers) und [Lying Book Stack](https://tevy.dev/models/lying-book-stack) von tevy unter CC0 1.0 verbaut. Spind und Bücher wurden mit den anderen Requisiten in Blender platziert und als gemeinsames GLB mit Meshopt und WebP exportiert. Dienstplan, zusätzlicher Regalboden und Lampengehäuse sind eigene Spielrequisiten.
 
+## Archiv B
+
+Für Archiv B wurden der Metal Office Desk und der Painted Wooden Chair von Poly Haven sowie Tall Locker Row, Lying Book Stack und [Public Waste Bin](https://tevy.dev/models/waste-bin) von tevy wiederverwendet. Hinzu kommen CC0-Modelle von tevy für [Painted Bookshelf](https://tevy.dev/models/bookshelf), [Moving Boxes](https://tevy.dev/models/cardboard-moving-boxes) und [Street Junction Cabinet](https://tevy.dev/models/junction-cabinet). Die Leselampe [Desk Lamp Arm 01](https://polyhaven.com/a/desk_lamp_arm_01) stammt von Kuutti Siitonen und Yann Kervran, Poly Haven, CC0 1.0. Die 1K-Materialien und Modelle sind als gemeinsamer Meshopt-GLB mit WebP exportiert. Die Schublade von Schrank 7, seine Beschilderung und die Patientenakte entstanden für Nachtstation.
+
 Alle Modellnamen, Urheber, direkten Download-Links, lokalen Pfade und Änderungen stehen in [ASSET_REGISTRY.json](ASSET_REGISTRY.json).
 
 Die Seitentüren, einschließlich Personalraum und Archiv, verwenden [Steel Security Door von tevy](https://tevy.dev/models/steel-security-door) unter CC0 1.0. Der Export übernimmt das gealterte Stahlemail, die Beschläge und die PBR-Karten. Das dreistellige Archivschloss ist eine eigene Spielrequisite.

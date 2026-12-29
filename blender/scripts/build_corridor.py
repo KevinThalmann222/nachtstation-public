@@ -103,19 +103,17 @@ box("Staff back skirting", (.027, .075, staff_width - .32), (5.104, .038, staff_
 
 box("Archive transom", (.24, .88, 1.06), (-1.65, 2.62, staff_z), plaster, True)
 box("Archive threshold", (.32, .012, 1.06), (-1.65, .006, staff_z), steel)
-box("Archive floor", (3.15, .22, 2.76), (-3.22, -.11, staff_z), floor, True)
-box("Archive ceiling", (3.15, .20, 2.76), (-3.22, 2.62, staff_z), ceiling, True)
-box("Archive end wall", (.18, 2.52, 2.76), (-4.80, 1.26, staff_z), plaster, True)
+archive_depth, archive_width = 6.05, 5.20
+archive_x = -1.65 - archive_depth / 2
+box("Archive floor", (archive_depth, .22, archive_width), (archive_x, -.11, staff_z), floor, True)
+box("Archive ceiling", (archive_depth, .20, archive_width), (archive_x, 2.62, staff_z), ceiling, True)
+box("Archive end wall", (.18, 2.52, archive_width), (-7.68, 1.26, staff_z), plaster, True)
+box("Archive back skirting", (.027, .09, archive_width - .28), (-7.577, .045, staff_z), rubber)
 for direction in (-1, 1):
-    wall_z = staff_z + direction * 1.30
-    box("Archive lower wall", (3.15, 1.16, .16), (-3.22, .58, wall_z), paint, True)
-    box("Archive upper wall", (3.15, 1.36, .16), (-3.22, 1.84, wall_z), plaster, True)
-for z in (staff_z - .58, staff_z + .58):
-    box("Archive steel cabinet", (.44, 1.88, 1.02), (-4.34, .94, z), door, True)
-    box("Archive cabinet split", (.019, 1.78, .016), (-4.111, .94, z), rubber)
-    for dz in (-.11, .11):
-        box("Archive cabinet handle", (.045, .15, .02), (-4.09, .96, z + dz), steel)
-marker("ArchiveCabinetSeven", -4.10, 1.57, staff_z - .58)["patientName"] = "07"
+    wall_z = staff_z + direction * (archive_width / 2 - .08)
+    box("Archive lower wall", (archive_depth, 1.16, .16), (archive_x, .58, wall_z), paint, True)
+    box("Archive upper wall", (archive_depth, 1.36, .16), (archive_x, 1.84, wall_z), plaster, True)
+    box("Archive skirting", (archive_depth, .09, .028), (archive_x, .045, wall_z - direction * .09), rubber)
 marker("ArchiveSign", -1.444, 1.99, staff_z)["patientName"] = "ARCHIV B"
 marker("ArchiveLock", -1.494, 1.32, staff_z + .76)
 

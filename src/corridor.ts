@@ -108,10 +108,11 @@ function sign(label: string, width: number, height: number, patient = false) {
 
 export async function loadCorridor(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
-  const [level, approach, staff, materials] = await Promise.all([
-    loader.loadAsync(assets + 'models/corridor.glb?v=6'),
+  const [level, approach, staff, archive, materials] = await Promise.all([
+    loader.loadAsync(assets + 'models/corridor.glb?v=7'),
     loader.loadAsync(assets + 'models/ward-approach.glb'),
     loader.loadAsync(assets + 'models/staff-room.glb?v=2'),
+    loader.loadAsync(assets + 'models/archive-room.glb?v=1'),
     createMaterials(renderer, assets),
   ]);
   let floor: THREE.Mesh | undefined;
@@ -159,8 +160,8 @@ export async function loadCorridor(scene: THREE.Scene, renderer: THREE.WebGLRend
   if (!wheelchair || !Array.isArray(wheelCollider?.userData.colliderSize)) {
     throw new Error('Das Rollstuhlmodell oder seine Kollision fehlt.');
   }
-  scene.add(approach.scene, staff.scene);
-  for (const props of [approach.scene, staff.scene]) {
+  scene.add(approach.scene, staff.scene, archive.scene);
+  for (const props of [approach.scene, staff.scene, archive.scene]) {
     props.updateMatrixWorld(true);
     props.traverse(object => {
       if (object !== wheelCollider && Array.isArray(object.userData.colliderSize)) {
@@ -181,6 +182,6 @@ export async function loadCorridor(scene: THREE.Scene, renderer: THREE.WebGLRend
   decorateWalls(scene);
   void loadWallDetails(scene).catch(error => console.warn('Wanddetails nicht verfügbar', error));
   return { colliders, spawn: spawn.getWorldPosition(new THREE.Vector3()), floor, fixtureMounts, materials, hinges,
-    staffHinge, staffRoom: staff.scene, archiveHinge, archiveLock,
+    staffHinge, staffRoom: staff.scene, archiveHinge, archiveLock, archiveRoom: archive.scene,
     wheelchair: { model: wheelchair, size: wheelCollider.userData.colliderSize as number[] } };
 }
