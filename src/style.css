@@ -9,7 +9,7 @@ body { margin: 0; overflow: hidden; }
 [hidden] { display: none !important; }
 #game, #game canvas, #menu, #hud { position: fixed; inset: 0; }
 #game canvas { display: block; }
-#game canvas.free-look { cursor: crosshair; }
+#game canvas.free-look { cursor: none; }
 #menu {
   display: grid;
   align-items: center;
@@ -52,16 +52,6 @@ dl { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px;
 dt { color: #e6e5d6; }
 dd { color: #a7ad9c; margin: 4px 0 0; font-size: .82rem; }
 #hud { pointer-events: none; }
-.reticle {
-  position: absolute;
-  top: 50%;
-  left: 50%;
-  width: 4px;
-  height: 4px;
-  border-radius: 50%;
-  background: #efead2a0;
-  transform: translate(-50%, -50%);
-}
 .indicator { position: absolute; bottom: 24px; right: 24px; color: #e6e5d6; text-shadow: 0 1px 5px black; }
 .door-prompt {
   position: absolute;
