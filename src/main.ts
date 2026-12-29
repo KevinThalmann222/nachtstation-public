@@ -4,6 +4,7 @@ import { loadCorridor } from './corridor';
 import { createCorridorApparition } from './corridorApparition';
 import { createEntranceDoor, loadEntrance } from './entrance';
 import { createStaffDoor } from './staffDoor';
+import { createStaffKeyLock, loadStaffKey } from './staffKey';
 import { createArchiveLock } from './archiveLock';
 import { createArchiveRoom } from './archiveRoom';
 import { createArchiveScare } from './archiveScare';
@@ -19,6 +20,8 @@ import { createHeldTorch } from './rendering/heldTorch';
 import { createPlayerShadow } from './rendering/playerShadow';
 import { createGameAudio } from './gameAudio';
 import { isWetFootfall } from './wetFloor';
+import { prepareStartMenu } from './startMenu';
+import { createPrologue } from './prologue';
 import './style.css';
 
 const game = document.querySelector<HTMLElement>('#game')!;
@@ -42,6 +45,7 @@ const archiveHint = document.querySelector<HTMLElement>('#archive-hint')!;
 const archiveRecord = document.querySelector<HTMLElement>('#archive-record')!;
 const archiveNotice = document.querySelector<HTMLElement>('#archive-notice')!;
 const tapeSubtitle = document.querySelector<HTMLElement>('#tape-subtitle')!;
+const startMenu = prepareStartMenu(menu);
 
 async function initialize() {
   const renderer = new THREE.WebGLRenderer({ antialias: false, powerPreference: 'high-performance' });
@@ -56,9 +60,10 @@ async function initialize() {
   const renderCamera = camera.clone();
   scene.add(renderCamera);
 
-  const [level, entrance, heldTorch] = await Promise.all([
-    loadCorridor(scene, renderer), loadEntrance(scene), createHeldTorch(renderCamera), RAPIER.init(),
+  const [level, entrance, heldTorch, keyAsset] = await Promise.all([
+    loadCorridor(scene, renderer), loadEntrance(scene), createHeldTorch(renderCamera), loadStaffKey(), RAPIER.init(),
   ]);
+  heldTorch.attachKey(keyAsset);
   const world = new RAPIER.World({ x: 0, y: -9.81, z: 0 });
   for (const { center, size } of [...level.colliders, ...entrance.colliders]) {
     world.createCollider(RAPIER.ColliderDesc.cuboid(size[0] / 2, size[1] / 2, size[2] / 2)
@@ -67,25 +72,33 @@ async function initialize() {
   const entranceDoor = createEntranceDoor(world, camera, level.hinges, doorPrompt);
   const staffDoor = createStaffDoor(world, level.staffHinge, camera);
   const archiveDoor = createStaffDoor(world, level.archiveHinge, camera, -1);
+  const archiveThreshold = level.archiveHinge.getWorldPosition(new THREE.Vector3());
+  archiveThreshold.z -= .506;
   const archive = createArchiveLock(scene, level.archiveLock, camera);
   const powerBox = await createPowerBox(scene, world, camera);
   const player = createPlayer(world, level.spawn, camera, renderer.domElement);
   const playerShadow = createPlayerShadow(scene);
   renderCamera.position.copy(camera.position);
   const audio = createGameAudio();
+  const staffKeyLock = createStaffKeyLock(scene, level.staffHinge, keyAsset, camera, staffDoor.handle, audio.staffLock, () => {
+    staffDoor.open();
+    audio.openDoor(staffDoor.handle);
+  });
   const archiveScare = createArchiveScare(scene, audio.archiveAftershock);
-  const wheelchairScare = createWheelchairScare(world, level.wheelchair, audio.wheelchairMusic, audio.wheelchairCreak);
+  const wheelchairScare = createWheelchairScare(world, level.wheelchair, audio);
   const staffRoom = createStaffRoom(scene, level.staffRoom, camera, audio);
   const archiveRoom = createArchiveRoom(scene, level.archiveRoom, world, camera, audio);
   entrance.fixtures.push(staffRoom.fixture, archive.fixture, ...archiveRoom.fixtures);
-  const evidence = createWardEvidence(scene, world, entrance.room, camera, audio);
+  const evidence = createWardEvidence(scene, world, entrance.room, camera, keyAsset, audio);
   photoPanel.querySelector<HTMLImageElement>('img')!.src = evidence.portrait;
   const lighting = await createLighting(scene, renderer, heldTorch.mount, level.fixtureMounts, entrance,
     audio.lampFlicker, level.floor);
-  const apparition = createCorridorApparition(scene, level.hinges, level.spawn,
-    lighting.corridorLampPositions, audio.lampFlicker, audio.apparitionReveal);
+  const apparition = await createCorridorApparition(scene, level.hinges, level.spawn,
+    lighting.corridorLampPositions, audio.lampFlicker, audio.apparitionReveal, audio.hush);
   applyWardWetFloor(entrance.floorMeshes, lighting.wardReflection);
   const pipeline = createPipeline(renderer, scene, renderCamera, lighting, createDust(scene));
+  const prologue = createPrologue(scene, renderCamera, camera, menu, lighting.setFlashlight,
+    pipeline.resetHistory, () => start.click());
   level.materials.reflection.texture.value = lighting.reflection.texture;
   level.materials.reflection.projection.value = lighting.reflectionProjection;
 
@@ -117,6 +130,8 @@ async function initialize() {
   function resize() {
     renderCamera.aspect = window.innerWidth / window.innerHeight;
     renderCamera.updateProjectionMatrix();
+    camera.aspect = renderCamera.aspect;
+    camera.updateProjectionMatrix();
     pipeline.resize(window.innerWidth, window.innerHeight);
   }
   resize();
@@ -124,14 +139,24 @@ async function initialize() {
 
   start.disabled = false;
   start.textContent = 'Flur betreten';
+  startMenu.ready(prologue.open);
   const wardCenter = lighting.wardReflection.center.value;
   const canvas = renderer.domElement;
   let freeLook = false;
   let waitingForLock = false;
   let active = false;
-  let photoOut = false;
+  let archiveBlackoutPending = false;
+  let heldItem: 'photo' | 'key' | undefined;
   let pointerPosition: { x: number; y: number } | undefined;
   const view = new THREE.Euler(0, 0, 0, 'YXZ');
+
+  function showHeldItem(item?: 'photo' | 'key') {
+    heldItem = item;
+    heldTorch.showPhoto(item === 'photo');
+    heldTorch.showKey(item === 'key');
+    photoPocket.textContent = item === 'photo' ? 'Q · Foto einstecken' : 'Q · Foto ansehen';
+    keyIndicator.textContent = item === 'key' ? 'K · Schlüssel einstecken' : 'K · Schlüssel ansehen';
+  }
 
   function rotateView(yaw: number, pitch: number) {
     if (!yaw && !pitch) return;
@@ -170,6 +195,7 @@ async function initialize() {
     audio.setActive(false);
     menu.hidden = false;
     hud.hidden = true;
+    startMenu.paused();
     start.textContent = 'Weiterspielen';
     start.focus();
   }
@@ -234,13 +260,8 @@ async function initialize() {
       else if (event.code === 'Enter' && archive.code.length === 3) {
         if (archive.check()) {
           archiveDoor.open();
-          powerBox.setPowered(false);
-          lighting.cutPower();
-          evidence.cutPower();
-          audio.breakerTrip(powerBox.position);
-          archiveScare.trigger();
-          wheelchairScare.arm();
-          audio.openDoor(archiveDoor.handle);
+          archiveBlackoutPending = true;
+          audio.openArchiveDoor(archiveDoor.handle);
           closeArchive();
         } else {
           archive.reset();
@@ -256,12 +277,16 @@ async function initialize() {
       pause();
       return;
     }
-    if (event.code === 'KeyQ' && evidence.hasKey()) {
+    if (event.code === 'KeyQ' && evidence.hasPhoto() && !staffKeyLock.busy()) {
       photoPanel.hidden = true;
-      photoOut = !photoOut;
-      heldTorch.showPhoto(photoOut);
-      photoPocket.textContent = photoOut ? 'Q · Foto einstecken' : 'Q · Foto ansehen';
+      showHeldItem(heldItem === 'photo' ? undefined : 'photo');
       audio.handlePhoto();
+      return;
+    }
+    if (event.code === 'KeyK' && evidence.hasKey() && !staffKeyLock.busy()) {
+      photoPanel.hidden = true;
+      showHeldItem(heldItem === 'key' ? undefined : 'key');
+      audio.keyPickup();
       return;
     }
     if (event.code === 'KeyE') {
@@ -276,6 +301,7 @@ async function initialize() {
         } else {
           powerBox.setPowered(true);
           lighting.restorePower();
+          wheelchairScare.restorePower();
           evidence.restorePower();
           audio.breakerReset(powerBox.position);
         }
@@ -290,16 +316,21 @@ async function initialize() {
           archiveRecord.hidden = false;
           player.setActive(false);
         }
-      } else if (evidence.take()) {
-        photoPanel.hidden = false;
-        photoPocket.hidden = false;
-        keyIndicator.hidden = false;
-      } else if (staffDoor.interact(evidence.hasKey())) {
-        audio.staffLock(staffDoor.handle);
-        if (evidence.hasKey()) {
-          audio.openDoor(staffDoor.handle);
-          keyIndicator.hidden = true;
+      } else if (evidence.pickup()) {
+        const item = evidence.take();
+        if (item === 'photo') {
+          showHeldItem();
+          photoPanel.hidden = false;
+          photoPocket.hidden = false;
+        } else if (item === 'key') {
+          showHeldItem('key');
+          keyIndicator.hidden = false;
         }
+      } else if (staffDoor.canReach() && !staffKeyLock.busy()) {
+        if (evidence.hasKey()) {
+          showHeldItem();
+          staffKeyLock.begin();
+        } else audio.staffLock(staffDoor.handle);
       } else if (staffRoom.action()) {
         if (staffRoom.interact() === 'roster') rosterPanel.hidden = false;
       } else if (entranceDoor.interact()) audio.openDoor(entranceDoor.soundPosition);
@@ -334,7 +365,18 @@ async function initialize() {
     }
     player.update(dt);
     if (active) {
+      if (archiveBlackoutPending && archiveDoor.isOpen() && camera.position.x < archiveThreshold.x - .58
+        && Math.abs(camera.position.z - archiveThreshold.z) < 1.65) {
+        archiveBlackoutPending = false;
+        powerBox.setPowered(false);
+        lighting.cutPower();
+        evidence.cutPower();
+        audio.breakerTrip(powerBox.position);
+        archiveScare.trigger();
+        wheelchairScare.arm();
+      }
       entranceDoor.update(dt);
+      staffKeyLock.update(dt);
       staffDoor.update(dt);
       archiveDoor.update(dt);
       powerBox.update(dt);
@@ -352,9 +394,11 @@ async function initialize() {
     if (active) {
       listenerUp.set(0, 1, 0).applyQuaternion(camera.quaternion);
       audio.setListener(camera.position, heading, listenerUp);
-      wheelchairScare.update(dt, camera.position);
-      evidence.update(dt);
-      const evidenceAction = evidence.canTake() ? 'Foto aufheben' : staffDoor.canReach()
+      wheelchairScare.update(dt, camera.position, heading);
+      evidence.update(dt, lighting.isFlashlightOn());
+      const pickup = evidence.pickup();
+      const evidenceAction = pickup ? pickup === 'key' ? 'Personalschlüssel aufheben' : 'Foto aufheben'
+        : staffDoor.canReach() && !staffKeyLock.busy()
         ? evidence.hasKey() ? 'Personaltür aufschließen' : 'Personaltür · verschlossen'
         : archive.canReach() ? 'Zahlenschloss prüfen'
         : powerBox.canReach() && !powerBox.isOpen() ? 'Stromkasten öffnen'
@@ -371,7 +415,7 @@ async function initialize() {
       archiveNotice.hidden = !notice;
       if (archiveNotice.textContent !== notice) archiveNotice.textContent = notice;
       archiveHint.hidden = !staffRoom.hasArchiveClue();
-      apparition.update(dt, camera, entranceDoor.isOpen());
+      apparition.update(dt, camera, entranceDoor.isOpen(), !lighting.isPowerOff());
       audio.updateBreathing(dt, speed);
       if (speed >= .22) {
         const stepLength = speed < 1.28 ? .64 : THREE.MathUtils.lerp(1.05, 1.39, sprintBlend);
@@ -390,16 +434,19 @@ async function initialize() {
     if (Math.hypot(heading.x, heading.z) > .035) shadowYaw = Math.atan2(-heading.x, -heading.z);
     const bodyPosition = player.position();
     playerShadow.pose(bodyPosition, camera.position.y, shadowYaw, stride, shadowGait);
-    renderCamera.position.copy(camera.position);
-    const cameraSway = gait * (1 - .55 * sprintBlend);
-    renderCamera.position.y += Math.cos(stride * .5) * .009 * cameraSway;
-    renderCamera.quaternion.slerp(camera.quaternion, 1 - Math.exp(-dt * 46));
-    renderCamera.rotateZ(Math.sin(stride * .5) * .001 * cameraSway);
+    const cinematic = prologue.update(frameSeconds);
+    if (!cinematic) {
+      renderCamera.position.copy(camera.position);
+      const cameraSway = gait * (1 - .55 * sprintBlend);
+      renderCamera.position.y += Math.cos(stride * .5) * .009 * cameraSway;
+      renderCamera.quaternion.slerp(camera.quaternion, 1 - Math.exp(-dt * 46));
+      renderCamera.rotateZ(Math.sin(stride * .5) * .001 * cameraSway);
+    }
     heldTorch.pose(stride, gait * (1 - .62 * sprintBlend), time / 1000, dt);
     menuRender += frameSeconds;
-    if (active || menuRender >= .032) {
-      pipeline.render(time / 1000, active, frameSeconds, apparition.lampOutput);
-      if (active) heldTorch.draw(renderer, lighting.isFlashlightOn());
+    if (active || cinematic || menuRender >= .032) {
+      pipeline.render(time / 1000, active, frameSeconds, cinematic, apparition.lampOutput);
+      if (active || prologue.inHall()) heldTorch.draw(renderer, lighting.isFlashlightOn());
       menuRender = 0;
     }
   });
@@ -407,6 +454,7 @@ async function initialize() {
 
 initialize().catch((error: unknown) => {
   console.error(error);
+  start.disabled = true;
   start.textContent = 'Start nicht möglich';
   status.textContent = 'Der Flur konnte nicht geladen werden. Prüfe, ob WebGL 2 verfügbar ist, und lade die Seite neu.';
 });

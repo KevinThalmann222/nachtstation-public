@@ -1,6 +1,7 @@
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
 import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
+import { heldKeyOrientation, placeHeldKey } from '../staffKey';
 
 export async function createHeldTorch(camera: THREE.PerspectiveCamera) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
@@ -18,6 +19,10 @@ export async function createHeldTorch(camera: THREE.PerspectiveCamera) {
   photo.rotation.set(-.10, .14, -.13);
   photo.visible = false;
   view.add(photo);
+  const key = new THREE.Group();
+  key.name = 'Hervorgeholter Personalschlüssel';
+  key.visible = false;
+  view.add(key);
   grip.add(model);
   // The lens of the supplied model is on its positive glTF Z axis.
   model.rotation.y = Math.PI;
@@ -63,6 +68,8 @@ export async function createHeldTorch(camera: THREE.PerspectiveCamera) {
   const beamForward = new THREE.Vector3(0, 0, -1);
   let photoRaised = 0;
   let photoOut = false;
+  let keyRaised = 0;
+  let keyOut = false;
 
   view.add(new THREE.HemisphereLight(0xc0d1cf, 0x514132, .46));
   const rim = new THREE.DirectionalLight(0xffe9cf, .68);
@@ -85,6 +92,12 @@ export async function createHeldTorch(camera: THREE.PerspectiveCamera) {
     photo.visible = photoOut || photoRaised > .012;
     photo.position.y = -.069 - (1 - photoRaised) * .32 + Math.sin(time * 1.8) * .002;
     photo.rotation.z = -.13 + Math.cos(step) * gait * .026;
+    keyRaised = THREE.MathUtils.damp(keyRaised, Number(keyOut), 16, dt);
+    key.visible = keyOut || keyRaised > .014;
+    placeHeldKey(key.position, camera);
+    key.position.y += (keyRaised - 1) * .28 + Math.sin(time * 1.75) * .0014;
+    key.quaternion.copy(heldKeyOrientation);
+    key.rotateZ(Math.cos(step) * gait * .027);
     if (photo.visible) {
       inspectDirection.copy(photo.position).sub(mount.position).normalize();
       inspectAim.setFromUnitVectors(beamForward, inspectDirection);
@@ -110,5 +123,9 @@ export async function createHeldTorch(camera: THREE.PerspectiveCamera) {
   }
 
   pose(0, 0, 0);
-  return { mount, pose, draw, showPhoto: (show: boolean) => { photoOut = show; } };
+  return { mount, pose, draw,
+    attachKey: (model: THREE.Object3D) => key.add(model.clone(true)),
+    showPhoto: (show: boolean) => { photoOut = show; },
+    showKey: (show: boolean) => { keyOut = show; },
+  };
 }

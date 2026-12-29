@@ -1792,6 +1792,18 @@
     ]
   },
   {
+    "name": "Brass Door Key on Ring",
+    "authors": ["tevy"],
+    "source": "https://tevy.dev/models/brass-door-key-on-ring",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "In Blender mit der Klinge entlang der positiven X-Achse ausgerichtet und mit Meshopt und WebP exportiert. Getrennter Physikkörper zum Aufheben und sichtbare Benutzung am Schloss.",
+    "files": [
+      { "path": "blender/sources/staff-door-key/brass-key.glb", "download": "https://tevy.dev/models/brass-door-key-on-ring/v1/lod0.glb" },
+      { "path": "public/assets/models/staff-key.glb" }
+    ]
+  },
+  {
     "name": "Keys thrown on wood floors #1",
     "authors": [
       "Joseph SARDIN"
@@ -1799,7 +1811,7 @@
     "source": "https://bigsoundbank.com/keys-thrown-on-wood-floors-1-s0083.html",
     "license": "CC0-1.0",
     "attributionRequired": false,
-    "changes": "Kurzer Metallschlag des Schlüssels beim Aufkommen des Fotos. Geschnitten, gefiltert und als Mono-Ogg-Vorbis kodiert.",
+    "changes": "Räumlicher Metallschlag, wenn der eigenständige Schlüssel landet. Geschnitten, gefiltert und als Mono-Ogg-Vorbis kodiert.",
     "files": [
       {
         "path": "public/assets/audio/photo-impact.ogg",
@@ -2031,6 +2043,27 @@
     ]
   },
   {
+    "name": "Das Licht am Fenster",
+    "authors": ["Nachtstation"],
+    "source": "Tonspur und Startbild aus der lokalen Blender- und HyperFrames-Probe. Die Kamerafahrt im Spiel nutzt die im Register dokumentierten Räume, einschließlich der für das Firebase-Spiel freigegebenen Station F07.",
+    "license": "Projektinterner Prolog unter den dokumentierten Asset-Freigaben",
+    "attributionRequired": false,
+    "changes": "AAC-Tonspur aus der Probe übernommen. Das Standbild erscheint beim Laden der Spielwelt. Die deutschen Untertitel laufen synchron zur Echtzeit-Kamerafahrt. Maras fiktive Stimme entstand in VoiceStudio mit VoxCPM2. Die Aufnahmeakte entstand mit der vorhandenen fiktiven Stimme in OpenAI Sound.",
+    "files": [
+      { "path": "public/assets/audio/prologue.m4a" },
+      { "path": "public/assets/images/prologue-poster.webp" }
+    ]
+  },
+  {
+    "name": "Archive power impact",
+    "authors": ["Nachtstation / OpenAI Sound"],
+    "source": "Für Nachtstation erzeugtes Effektgeräusch",
+    "license": "Projektinterner Originalton",
+    "attributionRequired": false,
+    "changes": "Vorlauf geschnitten, tiefste Frequenzen gefiltert, ausgeblendet und als Mono-Ogg exportiert. Ergänzt die räumlich abgespielte Sicherung beim Betreten des Archivs.",
+    "files": [{ "path": "public/assets/audio/archive-power-impact.ogg" }]
+  },
+  {
     "name": "Small metal grinding #1",
     "authors": ["Joseph Sardin"],
     "source": "https://bigsoundbank.com/petit-grincement-metal-1-s0322.html",
@@ -2045,13 +2078,17 @@
     ]
   },
   {
-    "name": "Rollstuhl-Schreckmusik",
-    "authors": ["Nachtstation / OpenAI Sound"],
-    "source": "Für dieses Projekt erzeugte Originalmusik",
-    "license": "Projektinterner Originalton",
-    "attributionRequired": false,
-    "changes": "Tiefe Subfrequenzen gefiltert, ausgeblendet und als Ogg kodiert.",
-    "files": [{ "path": "public/assets/audio/wheelchair-dread.ogg" }]
+    "name": "Orchestral Horror Swarm - Chaotic String Jumpscare",
+    "authors": ["Tommaso Motteran (Coghezzi)"],
+    "source": "https://freesound.org/people/TommasoMotteran/sounds/854154/",
+    "license": "CC-BY-4.0",
+    "attributionRequired": true,
+    "attribution": "Coghezzi – Freesound.org",
+    "changes": "Aus der bereitgestellten WAV auf 4,65 Sekunden zugeschnitten, tiefenbeschnitten, gepegelt und mit kurzen Blenden als Stereo-Ogg für die Rollstuhl-Szene kodiert.",
+    "files": [{
+      "path": "public/assets/audio/wheelchair-dread.ogg",
+      "download": "https://freesound.org/people/TommasoMotteran/sounds/854154/download/"
+    }]
   },
   {
     "name": "Patientenfoto Mara",

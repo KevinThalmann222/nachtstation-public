@@ -8,12 +8,18 @@
   </head>
   <body>
     <main id="game" aria-label="Nachtstation"></main>
-    <section id="menu" aria-labelledby="title">
+    <section id="menu" aria-labelledby="title" data-phase="start">
       <div class="panel">
         <p class="chapter">Kapitel 01 / Die Ankunft</p>
         <h1 id="title">Nachtstation</h1>
-        <p class="description">Der Strom läuft noch. Auf der Station hätte seit Jahren niemand mehr sein sollen.</p>
-        <button id="start" disabled>Flur wird geladen …</button>
+        <p class="description">Deine Schwester ist verschwunden. Ihre letzte Nachricht führt dich zurück in die Nachtstation.</p>
+        <div class="menu-actions">
+          <button type="button" class="prologue-launch" id="watch-prologue" disabled>
+            Prolog starten <span aria-hidden="true">0:30</span>
+          </button>
+          <button type="button" id="start" disabled>Flur wird geladen …</button>
+          <button type="button" class="secondary-button" id="restart" aria-haspopup="dialog" hidden>Neu starten</button>
+        </div>
         <p id="status" role="status"></p>
         <div class="graphics">
           <label for="graphics">Grafikqualität</label>
@@ -32,9 +38,31 @@
           <div><dt>F / Esc</dt><dd>Licht / Pause</dd></div>
           <div><dt>E</dt><dd>Interagieren</dd></div>
           <div><dt>Q</dt><dd>Fund ansehen</dd></div>
+          <div><dt>K</dt><dd>Schlüssel ansehen</dd></div>
         </dl>
       </div>
     </section>
+    <section id="prologue" aria-label="Das Licht am Fenster" data-phase="playing" hidden>
+      <div id="prologue-cut" aria-hidden="true"></div>
+      <div class="prologue-copy">
+        <p class="chapter" id="prologue-chapter">Prolog · Station 03</p>
+        <h2 id="prologue-title">Das Licht am Fenster</h2>
+      </div>
+      <p class="prologue-captions" id="prologue-captions" aria-live="polite"></p>
+      <div class="prologue-actions">
+        <button type="button" class="secondary-button" id="prologue-sound" aria-pressed="false" hidden>Ton aus</button>
+        <button type="button" id="enter-after-prologue">Prolog überspringen</button>
+      </div>
+      <audio id="prologue-audio" preload="none"></audio>
+    </section>
+    <dialog id="restart-confirmation" aria-labelledby="restart-title">
+      <h2 id="restart-title">Neu starten?</h2>
+      <p>Der aktuelle Spieldurchlauf wird zurückgesetzt.</p>
+      <form method="dialog" class="menu-actions">
+        <button class="secondary-button" value="cancel" autofocus>Abbrechen</button>
+        <button value="restart">Spieldurchlauf neu starten</button>
+      </form>
+    </dialog>
     <div id="hud" hidden>
       <span class="door-prompt" id="door-prompt" hidden><kbd>E</kbd> Tür öffnen</span>
       <span class="door-prompt" id="evidence-prompt" hidden><kbd>E</kbd><span></span></span>
@@ -44,7 +72,6 @@
           <p>Station 03 · Bett 04</p>
           <h2 id="photo-title">Mara</h2>
           <p class="handwritten">„Sie wartet immer noch am Fenster. Auch wenn das Bett leer ist.“</p>
-          <p>Auf der Rückseite klebt ein Personalschlüssel.</p>
           <span><kbd>E</kbd> Foto wegstecken</span>
         </div>
       </aside>
@@ -86,7 +113,7 @@
       <p class="tape-subtitle" id="archive-notice" role="status" hidden></p>
       <p class="tape-subtitle" id="tape-subtitle" hidden></p>
       <span class="indicator" id="archive-hint" hidden>Archiv B · Schrank 7</span>
-      <span class="indicator" id="staff-key" hidden>Personalschlüssel</span>
+      <span class="indicator" id="staff-key" hidden>K · Schlüssel ansehen</span>
       <span class="indicator" id="photo-pocket" hidden>Q · Foto ansehen</span>
       <span class="indicator" id="light-state">F · Licht an</span>
     </div>

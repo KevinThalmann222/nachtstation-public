@@ -28,6 +28,8 @@ Und irgendetwas hat gemerkt, dass du da bist.
 
 Die [vollständige Fassung](https://nachtstation-die-ankunft.web.app/) läuft kostenlos im Desktop-Browser mit WebGL 2. Kopfhörer helfen dir, Geräusche im Raum zu orten. Das Spiel enthält flackerndes Licht und plötzliche Schreckmomente.
 
+Auf der Startseite startet der 30‑Sekunden‑Prolog in der 3D-Spielwelt. Er erzählt Maras Vorgeschichte und führt direkt zur ersten Perspektive im Flur. Du kannst den Prolog überspringen. Im Pausenmenü beginnt **Neu starten** nach Bestätigung einen frischen Spieldurchlauf.
+
 | Taste | Aktion |
 | --- | --- |
 | WASD | Gehen |
@@ -36,6 +38,7 @@ Die [vollständige Fassung](https://nachtstation-die-ankunft.web.app/) läuft ko
 | F | Taschenlampe umschalten |
 | E | Türen, Funde und Kassette |
 | Q | Mitgenommenes Foto herausnehmen oder einstecken |
+| K | Personalschlüssel herausnehmen oder einstecken |
 | Esc | Pause |
 
 Wenn eine Browser-Einbettung die Mausbindung blockiert, schaltet das Spiel automatisch auf freie Maussteuerung um. Bewege die Maus im Spielfeld. Am Rand dreht sich die Kamera weiter.

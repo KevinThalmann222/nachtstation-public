@@ -28,12 +28,6 @@ export function createStaffDoor(world: RAPIER.World, hinge: THREE.Object3D, came
     return ray.intersectBox(frame, hit) !== null && ray.origin.distanceToSquared(hit) <= 2.1 ** 2;
   }
 
-  function interact(hasKey: boolean) {
-    if (!canReach()) return false;
-    opening = hasKey;
-    return true;
-  }
-
   function open() { opening = true; }
 
   function update(dt: number) {
@@ -43,5 +37,5 @@ export function createStaffDoor(world: RAPIER.World, hinge: THREE.Object3D, came
     pose();
   }
 
-  return { canReach, interact, update, handle, open };
+  return { canReach, update, handle, open, isOpen: () => travel === 1 };
 }

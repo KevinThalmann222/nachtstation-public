@@ -36,6 +36,8 @@ Alle Modellnamen, Urheber, direkten Download-Links, lokalen Pfade und Änderunge
 
 Die Seitentüren, einschließlich Personalraum und Archiv, verwenden [Steel Security Door von tevy](https://tevy.dev/models/steel-security-door) unter CC0 1.0. Der Export übernimmt das gealterte Stahlemail, die Beschläge und die PBR-Karten. Das dreistellige Archivschloss ist eine eigene Spielrequisite.
 
+Der aufhebbare Personalschlüssel verwendet [Brass Door Key on Ring von tevy](https://tevy.dev/models/brass-door-key-on-ring) unter CC0 1.0. Für die Schlüsselanimation ist das Modell auf die Längsachse der Klinge ausgerichtet. Die PBR-Texturen wurden als WebP eingebettet.
+
 Die Doppeltür zur Station verwendet die beiden Türflügel von [Hospital Corridor End with Double Doors](https://tevy.dev/models/hospital-corridor-end-doors), tevy, CC0 1.0. Die Flügel wurden an die bestehenden Scharniere, die Öffnung und den Durchgang angepasst und um eigene Stahlgriffe ergänzt.
 
 ## F07 – Abandoned Hospital
@@ -52,9 +54,11 @@ Die vom Nutzer bereitgestellte F07-Station stammt von Atlas Kits. Der beiliegend
 - Der Schreckakzent und die anschwellende Spannung am Stationsbett sind für Nachtstation mit OpenAI Sound erzeugte Originalaufnahmen. Die kurzen, lokal gespeicherten Mono-Ogg-Dateien werden räumlich am Bett abgespielt.
 - Die deutschsprachige Übergabe im Personalraum wurde mit einer fiktiven Stimme in OpenAI Sound erstellt. Die Aufnahme wurde in ein lokales Mono-Ogg mit Bandfilter, leichtem Gleichlaufschwanken und Bandrauschen gemischt.
 - Der Stromausfall verwendet [Electric circuit breaker](https://bigsoundbank.com/electric-circuit-breaker-s1092.html) und [Metal barrier: Closure #3](https://bigsoundbank.com/grinding-metal-barrier-closure-3-s2360.html) von Joseph SARDIN unter CC0 1.0. Sicherungsklick und tiefer Metallschlag wurden als räumliches Mono-Ogg gemischt.
+- Beim tatsächlichen Betreten von Archiv B ergänzt ein mit OpenAI Sound für Nachtstation erzeugter elektrischer Schlag die aufgenommene Sicherung. Die Archivtür verwendet vorher nur das mechanische Türgeräusch.
 - Das Wiedereinschalten nutzt einen zweiten Ausschnitt der Sicherungsaufnahme. Für das Geräusch hinter der Archivtür wurde die Metallaufnahme separat geschnitten und gefiltert.
 
 - [Horror Stinger 12.wav von F.M.Audio](https://freesound.org/people/F.M.Audio/sounds/614717/) steht unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die öffentliche Hörvorschau wurde für die Erscheinung gekürzt, ausgeblendet und umkodiert. Die Namensnennung liegt zusätzlich im [Spielbuild](public/audio-credits.txt) und in der Audiodatei.
+- Für den Rollstuhl verwenden wir [Orchestral Horror Swarm - Chaotic String Jumpscare](https://freesound.org/people/TommasoMotteran/sounds/854154/) von Tommaso Motteran (Coghezzi, Freesound.org) unter [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Die bereitgestellte WAV wurde gekürzt, gefiltert, gepegelt und mit kurzen Blenden als Stereo-Ogg exportiert.
 
 ## Flurerscheinung
 

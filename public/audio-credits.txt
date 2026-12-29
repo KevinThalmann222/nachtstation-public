@@ -6,3 +6,11 @@ Lizenz: Creative Commons Attribution 4.0 International
 https://creativecommons.org/licenses/by/4.0/
 Für Nachtstation wurde die öffentliche Freesound-Hörvorschau gekürzt,
 ausgeblendet und als Ogg Vorbis umkodiert.
+
+Orchestral Horror Swarm - Chaotic String Jumpscare – Tommaso Motteran
+Namensnennung: Coghezzi – Freesound.org
+Original: https://freesound.org/people/TommasoMotteran/sounds/854154/
+Lizenz: Creative Commons Attribution 4.0 International
+https://creativecommons.org/licenses/by/4.0/
+Für Nachtstation wurde die WAV gekürzt, gefiltert, gepegelt,
+mit kurzen Blenden bearbeitet und als Stereo-Ogg Vorbis exportiert.

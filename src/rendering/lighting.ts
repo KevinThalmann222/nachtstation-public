@@ -55,9 +55,16 @@ export async function createLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
       face.rotation.x = Math.PI / 2;
       face.position.y = -.008;
       housing.add(face);
+      const diffusers = [lens];
+      housing.traverse(object => {
+        if (!(object instanceof THREE.Mesh) || object === face ||
+          !(object.material instanceof THREE.MeshStandardMaterial) || !object.material.emissiveMap) return;
+        object.material = object.material.clone();
+        diffusers.push(object.material);
+      });
       const origin = mount.getWorldPosition(new THREE.Vector3());
       origin.y -= .065;
-      corridorLamps[index] = createCeilingFixture(scene, origin, fixture.color, fixture.power, fixture.faulty, [lens]);
+      corridorLamps[index] = createCeilingFixture(scene, origin, fixture.color, fixture.power, fixture.faulty, diffusers);
     }
   }
   const lamps = [...corridorLamps, ...ward.fixtures];

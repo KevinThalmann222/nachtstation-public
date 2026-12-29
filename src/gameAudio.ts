@@ -6,7 +6,7 @@ const splashes = ['splash-1', 'splash-2'];
 const effectNames = [...walkSteps, ...runSteps, ...splashes, 'torch-on', 'torch-off', 'lamp-flicker',
   'ward-door-open', 'apparition-stinger', 'photo-slide', 'photo-impact', 'staff-lock', 'ward-monitor-stinger',
   'ward-monitor-tension', 'staff-tape', 'archive-breaker', 'archive-aftershock', 'breaker-reset',
-  'wheelchair-creak', 'wheelchair-dread'];
+  'wheelchair-creak', 'wheelchair-dread', 'archive-power-impact'];
 
 function monitorTone(context: AudioContext, seconds: number, frequency: number) {
   const buffer = context.createBuffer(1, Math.round(seconds * context.sampleRate), context.sampleRate);
@@ -23,6 +23,8 @@ function monitorTone(context: AudioContext, seconds: number, frequency: number) 
 export function createGameAudio() {
   let context: AudioContext | undefined;
   let master: GainNode | undefined;
+  let scoreGain: GainNode | undefined;
+  let silenceUntil = 0;
   let breathGain: GainNode | undefined;
   let breath: AudioBufferSourceNode | undefined;
   let room: ConvolverNode | undefined;
@@ -80,15 +82,16 @@ export function createGameAudio() {
       room = buildRoom(ctx, output);
       clips.set('monitor-pulse', monitorTone(ctx, .105, 934));
       clips.set('monitor-flatline', monitorTone(ctx, 3.25, 793));
-      const scoreGain = ctx.createGain();
-      scoreGain.gain.value = .17;
-      scoreGain.connect(output);
+      const score = ctx.createGain();
+      scoreGain = score;
+      score.gain.value = .17;
+      score.connect(output);
       const bodyGain = ctx.createGain();
       bodyGain.gain.value = .195;
       breathGain = bodyGain;
       bodyGain.connect(output);
 
-      void load(ctx, 'dread-loop').then(buffer => { startLoop(ctx, buffer, scoreGain); }).catch(console.warn);
+      void load(ctx, 'dread-loop').then(buffer => { startLoop(ctx, buffer, score); }).catch(console.warn);
       void load(ctx, 'breathing-loop').then(buffer => { breath = startLoop(ctx, buffer, bodyGain); }).catch(console.warn);
       for (const name of effectNames) {
         void load(ctx, name).then(buffer => { clips.set(name, buffer); }).catch(console.warn);
@@ -115,6 +118,16 @@ export function createGameAudio() {
     source.connect(gain).connect(panner).connect(master);
     if (room && echo) panner.connect(room);
     source.start();
+    return { source, gain };
+  }
+
+  function hush(seconds: number) {
+    if (!active || !context || !scoreGain) return;
+    const now = context.currentTime;
+    silenceUntil = Math.max(silenceUntil, now + seconds);
+    scoreGain.gain.cancelScheduledValues(now);
+    scoreGain.gain.setTargetAtTime(.016, now, .11);
+    scoreGain.gain.setTargetAtTime(.17, silenceUntil, .36);
   }
 
   function setListener(position: Vector3, forward: Vector3, up: Vector3) {
@@ -184,15 +197,29 @@ export function createGameAudio() {
     }
   }
 
-  return { unlock, setActive, setListener, updateBreathing, step,
+  return { unlock, setActive, setListener, updateBreathing, step, hush,
     lampFlicker: (position: Vector3) => playSpatial('lamp-flicker', position, .52, 8.5, .96 + Math.random() * .08),
     apparitionReveal: () => play('apparition-stinger', .69, 1, 0),
     openDoor: (position: Vector3) => playSpatial('ward-door-open', position, .58, 12),
+    openArchiveDoor: (position: Vector3) => playSpatial('ward-door-open', position, .48, 9, .88),
     staffLock: (position: Vector3) => playSpatial('staff-lock', position, .35, 7),
-    breakerTrip: (position: Vector3) => playSpatial('archive-breaker', position, 1.48, 28),
+    breakerTrip: (position: Vector3) => {
+      hush(1.75);
+      playSpatial('archive-breaker', position, 1.26, 28);
+      play('archive-power-impact', .76, 1, 0);
+    },
     breakerReset: (position: Vector3) => playSpatial('breaker-reset', position, .67, 8),
-    wheelchairCreak: (position: Vector3, rate: number) => playSpatial('wheelchair-creak', position, .64, 13, rate),
-    wheelchairMusic: () => play('wheelchair-dread', .70, 1, 0),
+    wheelchairCreak: (position: Vector3, rate: number, level: number) =>
+      playSpatial('wheelchair-creak', position, level, 17, rate),
+    wheelchairMusic() {
+      const cue = play('wheelchair-dread', .61, 1, 0);
+      return () => {
+        if (!cue || !context) return;
+        const now = context.currentTime;
+        cue.gain.gain.setTargetAtTime(0, now, .035);
+        cue.source.stop(now + .16);
+      };
+    },
     archiveAftershock: (position: Vector3) => playSpatial('archive-aftershock', position, .73, 9),
     handlePhoto: () => play('photo-slide', .31, .97, -.27),
     tapeButton: (position: Vector3) => playSpatial('torch-on', position, .22, 5),
@@ -202,7 +229,9 @@ export function createGameAudio() {
     monitorScare: (position: Vector3) => playSpatial('ward-monitor-stinger', position, .84, 11),
     monitorTension: (position: Vector3) => playSpatial('ward-monitor-tension', position, .61, 10),
     photoSlide: (position: Vector3) => playSpatial('photo-slide', position, .34, 6),
-    photoImpact: (position: Vector3) => playSpatial('photo-impact', position, .36, 7),
+    photoImpact: (position: Vector3) => playSpatial('photo-slide', position, .23, 7, 1.12),
+    keyImpact: (position: Vector3) => playSpatial('photo-impact', position, .52, 9),
+    keyPickup: () => play('photo-impact', .34, 1.16, -.22),
     torch: (on: boolean) => play(on ? 'torch-on' : 'torch-off', .38, 1, .32),
   };
 }

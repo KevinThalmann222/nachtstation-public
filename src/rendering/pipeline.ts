@@ -153,7 +153,7 @@ export function createPipeline(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     resizeTargets();
   }
 
-  function render(time: number, playing: boolean, frameSeconds: number,
+  function render(time: number, playing: boolean, frameSeconds: number, cinematic: boolean,
     corridorOutput?: (position: THREE.Vector3) => number | undefined) {
     const profile = profiles[profileIndex];
     if (playing && frameSeconds > 0) {
@@ -235,7 +235,7 @@ export function createPipeline(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     const movingView = playing && wasPlaying && motionHistoryValid && frameSeconds < .30 && !reduceMotion.matches;
     // Scale projected travel to a fixed exposure time, regardless of refresh rate.
     outputPass.uniforms.shutter.value = movingView ? Math.min(1.75, .022 / frameSeconds) : 0;
-    outputPass.uniforms.dof.value = !playing && profileIndex >= 2 ? .7 : 0;
+    outputPass.uniforms.dof.value = !playing && !cinematic && profileIndex >= 2 ? .7 : 0;
     draw(outputPass, null);
     previousVP.copy(liveVP);
     previousUnjitteredVP.copy(currentUnjitteredVP);
@@ -245,5 +245,10 @@ export function createPipeline(renderer: THREE.WebGLRenderer, scene: THREE.Scene
     historyValid = true;
   }
 
-  return { setProfile, resize, render };
+  function resetHistory() {
+    historyValid = false;
+    motionHistoryValid = false;
+  }
+
+  return { setProfile, resize, render, resetHistory };
 }
