@@ -55,6 +55,6 @@ Für einen erneuten Blender-Export des Flurs muss das CC0-Original der Stahltür
 
 ## Veröffentlichung
 
-Ein Push auf `main` startet den Workflow [Publish Nachtstation to Firebase](https://github.com/KevinThalmann222/nachtstation-public/actions/workflows/firebase-hosting.yml). GitHub Actions holt die drei F07-Laufzeitdateien aus einem privaten Asset-Repository, baut das Spiel und veröffentlicht es auf Firebase Hosting. Der Workflow meldet sich mit GitHub OIDC bei Google Cloud an. Die öffentliche Spieladresse bleibt bei Updates gleich.
+Jeder Push auf den Standardbranch `main` startet den Workflow [Publish Nachtstation to Firebase](https://github.com/KevinThalmann222/nachtstation-public/actions/workflows/firebase-hosting.yml). Dazu zählt auch das Zusammenführen eines Pull Requests. GitHub Actions holt die drei F07-Laufzeitdateien aus einem privaten Asset-Repository, baut das Spiel und veröffentlicht es auf Firebase Hosting. Der Workflow meldet sich mit GitHub OIDC bei Google Cloud an und prüft nach dem Deployment, ob Firebase den erwarteten Commit ausliefert. Die öffentliche Spieladresse bleibt bei Updates gleich.
 
 [Spielentwurf](GAME_DESIGN.md) · [Roadmap](ROADMAP.md) · [Asset-Register](ASSET_REGISTRY.json) · [Drittanbieter-Lizenzen](THIRD_PARTY_LICENSES.md)

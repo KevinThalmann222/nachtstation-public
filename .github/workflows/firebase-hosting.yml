@@ -50,6 +50,7 @@ jobs:
             test -s "dist/assets/models/$model.glb"
           done
           test -s dist/assets/audio/wheelchair-dread.ogg
+          printf '{"revision":"%s"}\n' "$GITHUB_SHA" > dist/release.json
       - name: Install Firebase CLI
         run: npm install --global firebase-tools@16.0.1
       - name: Authenticate to Google Cloud
@@ -59,4 +60,21 @@ jobs:
           workload_identity_provider: projects/1004084199838/locations/global/workloadIdentityPools/nachtstation-github/providers/public-main
           service_account: nachtstation-hosting-ci@nachtstation-die-ankunft.iam.gserviceaccount.com
       - name: Deploy to Firebase Hosting
-        run: firebase deploy --only hosting --project nachtstation-die-ankunft --non-interactive
+        run: |
+          head=$(git ls-remote --exit-code origin "$GITHUB_REF")
+          if [[ ${head%%$'\t'*} != "$GITHUB_SHA" ]]; then
+            echo 'A newer revision is on main. Skipping this deployment.'
+            exit 0
+          fi
+          firebase deploy --only hosting --project nachtstation-die-ankunft --non-interactive
+          for attempt in {1..10}; do
+            if curl --fail --silent --show-error --max-time 10 \
+              "https://nachtstation-die-ankunft.web.app/release.json?revision=$GITHUB_SHA" \
+              | jq --exit-status --arg expected "$GITHUB_SHA" '.revision == $expected' >/dev/null; then
+              echo 'Firebase is serving the expected revision.'
+              exit 0
+            fi
+            sleep 3
+          done
+          echo 'Firebase did not serve the expected revision.' >&2
+          exit 1
