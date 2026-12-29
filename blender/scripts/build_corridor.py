@@ -1,8 +1,11 @@
 """Build the chapter-one corridor and export its mesh and collision metadata."""
 from pathlib import Path
+import sys
 
 import bpy
 
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from gltf_import import load_asset
 
 ROOT = Path(__file__).resolve().parents[2]
 bpy.ops.wm.read_factory_settings(use_empty=True)
@@ -63,10 +66,13 @@ def marker(name, x, y, z):
 
 staff_z = -19.8
 staff_opening = (staff_z - .53, staff_z + .53)
+decorative_doors = {-1: (-12, -3.5), 1: (-10.6, -2.1)}
 
 
 def wall_strip(name, width, height, x, y, material, solid=False):
-    spans = ((-28, 2),) if x < 0 else ((-28, staff_opening[0]), (staff_opening[1], 2))
+    side = -1 if x < 0 else 1
+    openings = sorted([staff_opening] + [(z - .53, z + .53) for z in decorative_doors[side]])
+    spans = zip([-28] + [end for _, end in openings], [start for start, _ in openings] + [2])
     for start, end in spans:
         box(name, (width, height, end - start), (x, y, (start + end) / 2), material, solid)
 
@@ -95,41 +101,92 @@ for direction in (-1, 1):
     box("Staff skirting", (staff_depth, .075, .027), (staff_center_x, .038, wall_z - direction * .083), rubber)
 box("Staff back skirting", (.027, .075, staff_width - .32), (5.104, .038, staff_z), rubber)
 
+box("Archive transom", (.24, .88, 1.06), (-1.65, 2.62, staff_z), plaster, True)
+box("Archive threshold", (.32, .012, 1.06), (-1.65, .006, staff_z), steel)
+box("Archive floor", (3.15, .22, 2.76), (-3.22, -.11, staff_z), floor, True)
+box("Archive ceiling", (3.15, .20, 2.76), (-3.22, 2.62, staff_z), ceiling, True)
+box("Archive end wall", (.18, 2.52, 2.76), (-4.80, 1.26, staff_z), plaster, True)
+for direction in (-1, 1):
+    wall_z = staff_z + direction * 1.30
+    box("Archive lower wall", (3.15, 1.16, .16), (-3.22, .58, wall_z), paint, True)
+    box("Archive upper wall", (3.15, 1.36, .16), (-3.22, 1.84, wall_z), plaster, True)
+for z in (staff_z - .58, staff_z + .58):
+    box("Archive steel cabinet", (.44, 1.88, 1.02), (-4.34, .94, z), door, True)
+    box("Archive cabinet split", (.019, 1.78, .016), (-4.111, .94, z), rubber)
+    for dz in (-.11, .11):
+        box("Archive cabinet handle", (.045, .15, .02), (-4.09, .96, z + dz), steel)
+marker("ArchiveCabinetSeven", -4.10, 1.57, staff_z - .58)["patientName"] = "07"
+marker("ArchiveSign", -1.444, 1.99, staff_z)["patientName"] = "ARCHIV B"
+marker("ArchiveLock", -1.494, 1.32, staff_z + .76)
+
 box("End wall", (3.3, 3.06, .20), (0, 1.53, 1.90), paint, True)
 for side in (-1, 1):
     box("Ward jamb wall", (.80, 3.06, .20), (side * 1.25, 1.53, -27.90), paint, True)
 box("Ward lintel wall", (1.7, .82, .20), (0, 2.65, -27.90), paint, True)
 box("Ward threshold", (1.7, .10, .25), (0, -.05, -27.97), steel, True)
 
-for z in (-3.5, -12, -21.2):
-    for side in (-1, 1):
-        x = side * 1.49
-        offset = z + (1.4 if side > 0 else 0)
-        leaf = box("Side door", (.075, 2.10, 1.02), (x, 1.05, offset), door)
-        for edge in (-.56, .56):
-            box("Door jamb", (.11, 2.18, .07), (x, 1.09, offset + edge), steel)
-        box("Door lintel", (.11, .07, 1.19), (x, 2.18, offset), steel)
-        window = box("Observation glass", (.012, .40, .19), (side * 1.446, 1.66, offset), glass)
-        plate = box("Handle plate", (.025, .16, .055), (side * 1.44, 1.02, offset + .34), steel)
-        handle = box("Handle", (.055, .025, .12), (side * 1.40, 1.05, offset + .29), steel)
-        if side > 0 and z == -21.2:
-            hinge = marker("StaffHinge", x, 0, staff_z - .51)
-            for detail in (leaf, window, plate, handle):
-                detail.parent = hinge
-                detail.location -= hinge.location
-            marker("StaffSign", 1.444, 1.985, staff_z)["patientName"] = "PERSONAL"
+load_asset(ROOT / "blender/sources/archive-door/security-door.glb")
+prototype = list(bpy.context.selected_objects)
+leaf_source = next(obj for obj in prototype if obj.name == "door")
 
+
+def security_door(side, z, hinge_name=None):
+    from math import pi
+
+    frame = marker("Security door assembly", side * 1.612, 0, z)
+    frame.rotation_euler.z = -side * pi / 2
+    placed = {}
+    for original in prototype:
+        copy = original.copy()
+        bpy.context.scene.collection.objects.link(copy)
+        placed[original] = copy
+    for original, copy in placed.items():
+        copy.parent = placed.get(original.parent, frame)
+        copy.matrix_parent_inverse.identity()
+        copy.matrix_basis = original.matrix_basis.copy()
+    if hinge_name:
+        bpy.context.view_layer.update()
+        leaf = placed[leaf_source]
+        transform = leaf.matrix_world.copy()
+        x, y, height = transform.translation
+        hinge = marker(hinge_name, x, height, -y)
+        bpy.context.view_layer.update()
+        leaf.parent = hinge
+        leaf.matrix_world = transform
+
+
+for side, positions in decorative_doors.items():
+    for z in positions:
+        security_door(side, z)
+        box("Side door transom", (.24, .88, 1.06), (side * 1.65, 2.62, z), plaster, True)
+        box("Recess behind side door", (.14, 2.19, 1.08), (side * 1.84, 1.095, z), rubber, True)
+security_door(-1, staff_z, "ArchiveHinge")
+security_door(1, staff_z, "StaffHinge")
+marker("StaffSign", 1.444, 1.985, staff_z)["patientName"] = "PERSONAL"
+for obj in prototype:
+    bpy.data.objects.remove(obj, do_unlink=True)
+
+load_asset(ROOT / "blender/library/hospital-corridor-end-doors/lod0.glb")
+double_door = list(bpy.context.selected_objects)
 for side, name in ((-1, "Left"), (1, "Right")):
-    hinge = marker("WardHinge" + name, side * .85, 0, -27.75)
-    x = side * .425
-    details = (
-        box("Ward double door", (.846, 2.20, .085), (x, 1.11, -27.75), door),
-        box("Ward window", (.29, .55, .013), (x, 1.59, -27.70), glass),
-        box("Push plate", (.13, .34, .021), (x / 3, 1.05, -27.69), steel),
-    )
-    for detail in details:
-        detail.parent = hinge
-        detail.location -= hinge.location
+    hinge = marker("WardHinge" + name, side * .85, .012, -27.75)
+    suffix = "L" if side < 0 else "R"
+    leaf = next(obj for obj in double_door if obj.name == f"end_door_{suffix}")
+    leaf.parent = hinge
+    leaf.matrix_parent_inverse.identity()
+    leaf.location = (0, 0, 0)
+    leaf.scale = (.950, 1, 1.052)
+    handle = box("Ward brushed steel push rail", (.32, .034, .039), (side * .27, 1.035, -27.679), steel)
+    handle.parent = hinge
+    handle.location -= hinge.location
+    for offset in (-.121, .121):
+        support = box("Ward push rail standoff", (.030, .041, .058),
+                      (side * .27 + offset, 1.035, -27.708), steel)
+        support.parent = hinge
+        support.location -= hinge.location
+for obj in double_door:
+    if obj.name in {"end", "end_shell"}:
+        bpy.data.objects.remove(obj, do_unlink=True)
 box("Ward door header", (1.84, .09, .12), (0, 2.275, -27.73), steel)
 marker("WardSign", 0, 2.52, -27.76)
 for patient, x, z in (("Kevin", -1.448, -3.50), ("David", 1.448, -2.10), ("Max", -1.448, -12.00)):
@@ -141,4 +198,5 @@ for index, z in enumerate((-0.6, -6.3, -12.0, -17.7, -23.4, -26.6)):
 marker("Spawn", 0, .90, .85)
 output = ROOT / "public" / "assets" / "models" / "corridor.glb"
 output.parent.mkdir(parents=True, exist_ok=True)
-bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_extras=True)
+bpy.ops.export_scene.gltf(filepath=str(output), export_format="GLB", export_extras=True,
+                         export_image_format="WEBP", export_meshopt_compression_enable=True)

@@ -139,6 +139,7 @@ export function createWardEvidence(scene: THREE.Scene, world: RAPIER.World, ward
   let collider: RAPIER.Collider | undefined;
   let impactTime = -1;
   let hasKey = false;
+  let powerOff = false;
 
   function aimedAt(point: THREE.Vector3, radius: number, distance: number) {
     camera.getWorldPosition(ray.origin);
@@ -187,6 +188,7 @@ export function createWardEvidence(scene: THREE.Scene, world: RAPIER.World, ward
 
   function update(dt: number) {
     if (time < 0) {
+      if (powerOff) return;
       look = canSeeMonitor() ? look + dt : 0;
       if (look < monitorLookTime) return;
       time = 0;
@@ -199,10 +201,10 @@ export function createWardEvidence(scene: THREE.Scene, world: RAPIER.World, ward
     updateBed();
     if (time - dt < tensionStart && time >= tensionStart) audio.monitorTension(bedSoundPosition);
     if (pulse < pulseTimes.length && time >= pulseTimes[pulse]) {
-      audio.monitorPulse(screenPosition, false);
+      if (!powerOff) audio.monitorPulse(screenPosition, false);
       pulse++;
     }
-    if (time - dt < flatlineTime && time >= flatlineTime) audio.monitorPulse(screenPosition, true);
+    if (!powerOff && time - dt < flatlineTime && time >= flatlineTime) audio.monitorPulse(screenPosition, true);
     if (time > monitorOffTime) screen.visible = false;
     if (screen.visible && time >= nextDraw) {
       draw(time, pulse);
@@ -255,5 +257,8 @@ export function createWardEvidence(scene: THREE.Scene, world: RAPIER.World, ward
     return true;
   }
 
-  return { update, canTake, take, hasKey: () => hasKey, portrait };
+  return { update, canTake, take, hasKey: () => hasKey, portrait,
+    cutPower() { powerOff = true; screen.visible = false; },
+    restorePower() { powerOff = false; },
+  };
 }

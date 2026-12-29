@@ -5,7 +5,8 @@ const runSteps = ['run-1', 'run-2', 'run-3', 'run-4', 'run-5', 'run-6'];
 const splashes = ['splash-1', 'splash-2'];
 const effectNames = [...walkSteps, ...runSteps, ...splashes, 'torch-on', 'torch-off', 'lamp-flicker',
   'ward-door-open', 'apparition-stinger', 'photo-slide', 'photo-impact', 'staff-lock', 'ward-monitor-stinger',
-  'ward-monitor-tension', 'staff-tape'];
+  'ward-monitor-tension', 'staff-tape', 'archive-breaker', 'archive-aftershock', 'breaker-reset',
+  'wheelchair-creak', 'wheelchair-dread'];
 
 function monitorTone(context: AudioContext, seconds: number, frequency: number) {
   const buffer = context.createBuffer(1, Math.round(seconds * context.sampleRate), context.sampleRate);
@@ -188,6 +189,12 @@ export function createGameAudio() {
     apparitionReveal: () => play('apparition-stinger', .69, 1, 0),
     openDoor: (position: Vector3) => playSpatial('ward-door-open', position, .58, 12),
     staffLock: (position: Vector3) => playSpatial('staff-lock', position, .35, 7),
+    breakerTrip: (position: Vector3) => playSpatial('archive-breaker', position, 1.48, 28),
+    breakerReset: (position: Vector3) => playSpatial('breaker-reset', position, .67, 8),
+    wheelchairCreak: (position: Vector3, rate: number) => playSpatial('wheelchair-creak', position, .64, 13, rate),
+    wheelchairMusic: () => play('wheelchair-dread', .70, 1, 0),
+    archiveAftershock: (position: Vector3) => playSpatial('archive-aftershock', position, .73, 9),
+    handlePhoto: () => play('photo-slide', .31, .97, -.27),
     tapeButton: (position: Vector3) => playSpatial('torch-on', position, .22, 5),
     staffTape: (position: Vector3) => playSpatial('staff-tape', position, .64, 5.5),
     monitorPulse: (position: Vector3, flatline: boolean) =>

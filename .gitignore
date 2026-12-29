@@ -3,6 +3,8 @@
 /blender/sources/
 /blender/library/
 /.firebase/
+/.hosting-input/
+/gha-creds-*.json
 /.projectatlas/
 __pycache__/
 *.log

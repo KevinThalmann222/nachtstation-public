@@ -53,6 +53,7 @@ function printedRoster() {
   ctx.fillStyle = '#61483c';
   ctx.font = 'italic 25px serif';
   ctx.fillText('Band im Spind lassen.', 62, 590);
+  ctx.fillText('Übergabeliste 2 → 1', 62, 627);
   const texture = new THREE.CanvasTexture(canvas);
   texture.colorSpace = THREE.SRGBColorSpace;
   return new THREE.Mesh(new THREE.PlaneGeometry(.204, .274),

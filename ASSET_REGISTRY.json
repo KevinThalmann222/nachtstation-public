@@ -939,6 +939,10 @@
         "download": "https://tevy.dev/models/hospital-corridor-end-doors/v1/lod2.glb",
         "triangles": 814,
         "path": "blender/library/hospital-corridor-end-doors/lod2.glb"
+      },
+      {
+        "path": "public/assets/models/corridor.glb",
+        "changes": "Nur Türflügel übernommen, skaliert und an interaktive Scharniere gesetzt. Zusätzliche Griffe selbst modelliert."
       }
     ],
     "authors": [
@@ -1826,6 +1830,54 @@
     ]
   },
   {
+    "name": "Sicherung reagiert – Electric circuit breaker und Metal barrier: Closure #3",
+    "authors": ["Joseph SARDIN"],
+    "source": "https://bigsoundbank.com/electric-circuit-breaker-s1092.html",
+    "secondarySource": "https://bigsoundbank.com/grinding-metal-barrier-closure-3-s2360.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Sicherungsklick und tiefe Metallresonanz geschnitten, zeitlich versetzt, gefiltert, gepegelt und als räumliches Mono-Ogg gemischt.",
+    "files": [
+      {
+        "path": "public/assets/audio/archive-breaker.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/1092.wav",
+        "secondaryDownload": "https://bigsoundbank.com/UPLOAD/bwf-en/2360.wav"
+      },
+      {
+        "path": "public/assets/audio/breaker-reset.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/1092.wav"
+      },
+      {
+        "path": "public/assets/audio/archive-aftershock.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/2360.wav"
+      }
+    ]
+  },
+  {
+    "name": "Power Box 01",
+    "authors": ["Rico Cilliers", "Yann Kervran"],
+    "source": "https://polyhaven.com/a/power_box_01",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Offene Pose aus der bereitgestellten Blender-Datei eingefroren, Texturen von 4K auf 1K reduziert, Meshopt-GLB mit WebP exportiert. Interaktiver Hebel und Beschriftung wurden im Spiel ergänzt.",
+    "files": [
+      { "path": "blender/sources/power-box/power_box_01_4k.blend", "download": "https://dl.polyhaven.org/file/ph-assets/Models/blend/4k/power_box_01/power_box_01_4k.blend", "dependencies": "https://api.polyhaven.com/files/power_box_01" },
+      { "path": "public/assets/models/power-box.glb" }
+    ]
+  },
+  {
+    "name": "Steel Security Door",
+    "authors": ["tevy"],
+    "source": "https://tevy.dev/models/steel-security-door",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Türen ausgerichtet und instanziiert, KTX2-Karten beim Blender-Export zu WebP übertragen und zwei Türblätter mit interaktiven Scharnieren verbunden.",
+    "files": [
+      { "path": "blender/sources/archive-door/security-door.glb", "download": "https://tevy.dev/models/steel-security-door/v1/lod0.glb" },
+      { "path": "public/assets/models/corridor.glb" }
+    ]
+  },
+  {
     "name": "Tall Locker Row",
     "authors": [
       "tevy"
@@ -1920,6 +1972,29 @@
         "path": "public/assets/audio/staff-tape.ogg"
       }
     ]
+  },
+  {
+    "name": "Small metal grinding #1",
+    "authors": ["Joseph Sardin"],
+    "source": "https://bigsoundbank.com/petit-grincement-metal-1-s0322.html",
+    "license": "CC0-1.0",
+    "attributionRequired": false,
+    "changes": "Als Mono-Ogg kodiert und im Spiel räumlich am bewegten Rollstuhl abgespielt.",
+    "files": [
+      {
+        "path": "public/assets/audio/wheelchair-creak.ogg",
+        "download": "https://bigsoundbank.com/UPLOAD/bwf-en/0322.wav"
+      }
+    ]
+  },
+  {
+    "name": "Rollstuhl-Schreckmusik",
+    "authors": ["Nachtstation / OpenAI Sound"],
+    "source": "Für dieses Projekt erzeugte Originalmusik",
+    "license": "Projektinterner Originalton",
+    "attributionRequired": false,
+    "changes": "Tiefe Subfrequenzen gefiltert, ausgeblendet und als Ogg kodiert.",
+    "files": [{ "path": "public/assets/audio/wheelchair-dread.ogg" }]
   },
   {
     "name": "Patientenfoto Mara",

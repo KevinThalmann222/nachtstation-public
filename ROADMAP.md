@@ -7,6 +7,7 @@
 - [ ] **0.4 · Interaktion und Ton** – Schlüssel, Türen, Telefon, Schritte und räumliche Geräusche.
   - [x] Stationsmonitor, fallendes Patientenfoto, Personalschlüssel und begehbare Personaltür.
   - [x] Personalraum mit Maras Spind, lesbarem Dienstplan und abspielbarer Kassette.
-  - [ ] Archiv B und Schrank 7 als begehbare nächste Spur.
+  - [x] Archiv B gegenüber dem Personalraum mit dreistelligem Rätsel und markiertem Schrank 7.
 - [ ] **0.5 · Horrorereignisse** – Ereignissystem, Lichtausfall und Erscheinung im Flur.
+  - [x] Nach dem Archiv-Stromausfall rollt der Rollstuhl auf die Spielfigur zu. Das Licht kehrt nach dem Öffnen des Stromkastens und Zurücksetzen der Sicherung zurück.
 - [ ] **1.0 · Kapitel 1** – Vollständiger Ablauf und überprüfter Produktionsbuild.

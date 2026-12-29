@@ -27,6 +27,27 @@ export function createCorridorApparition(scene: THREE.Scene, hinges: [THREE.Obje
   figure.visible = false;
   scene.add(figure);
 
+  const wallCanvas = document.createElement('canvas');
+  wallCanvas.width = 680;
+  wallCanvas.height = 260;
+  const paint = wallCanvas.getContext('2d')!;
+  paint.font = 'italic 126px Georgia';
+  paint.fillStyle = '#774246';
+  paint.strokeStyle = '#54292a';
+  paint.lineWidth = 3;
+  paint.rotate(-.07);
+  paint.fillText('H3LP ME', 33, 174);
+  paint.strokeText('H3LP ME', 33, 174);
+  const writingTexture = new THREE.CanvasTexture(wallCanvas);
+  writingTexture.colorSpace = THREE.SRGBColorSpace;
+  const writing = new THREE.Mesh(new THREE.PlaneGeometry(1.33, .50),
+    new THREE.MeshStandardMaterial({ map: writingTexture, transparent: true, depthWrite: false, roughness: .94 }));
+  writing.name = 'H3LP ME · Flurwand';
+  writing.position.set(figure.position.x, 1.44, 1.795);
+  writing.rotation.y = Math.PI;
+  writing.visible = false;
+  scene.add(writing);
+
   let frames: THREE.Texture | undefined;
   const path = import.meta.env.BASE_URL + 'assets/images/corridor-apparition.webp';
   void new THREE.TextureLoader().loadAsync(path).then(texture => {
@@ -93,6 +114,7 @@ export function createCorridorApparition(scene: THREE.Scene, hinges: [THREE.Obje
         frames.offset.set((frame % columns) / columns, 1 - (Math.floor(frame / columns) + 1) / rows);
       }
     }
+    if (elapsed >= returnStart) writing.visible = true;
     if (elapsed >= returnStart + recoveryTime) finished = true;
   }
 

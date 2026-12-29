@@ -1,0 +1,62 @@
+name: Publish Nachtstation to Firebase
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: nachtstation-firebase-live
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    if: github.repository_id == '1516273899' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    environment:
+      name: production
+      url: https://nachtstation-die-ankunft.web.app/
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v5
+        with:
+          node-version: '24'
+          cache: npm
+      - name: Fetch licensed Hosting assets
+        uses: actions/checkout@v5
+        with:
+          repository: KevinThalmann222/nachtstation-hosting-assets
+          ref: 3daeecfb98243876856e246395d69bf160d26bfc
+          ssh-key: ${{ secrets.NACHTSTATION_ASSETS_SSH_KEY }}
+          path: .hosting-input
+          persist-credentials: false
+      - name: Build and verify the Hosting bundle
+        run: |
+          for model in f07-entrance corridor-troffer-lit corridor-troffer-dead; do
+            install -m 0644 ".hosting-input/$model.glb" "public/assets/models/$model.glb"
+          done
+          npm ci
+          npm run build
+          for model in f07-entrance corridor-troffer-lit corridor-troffer-dead; do
+            test -s "dist/assets/models/$model.glb"
+          done
+          test -s dist/assets/audio/wheelchair-dread.ogg
+      - name: Install Firebase CLI
+        run: npm install --global firebase-tools@16.0.1
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v3
+        with:
+          project_id: nachtstation-die-ankunft
+          workload_identity_provider: projects/1004084199838/locations/global/workloadIdentityPools/nachtstation-github/providers/public-main
+          service_account: nachtstation-hosting-ci@nachtstation-die-ankunft.iam.gserviceaccount.com
+      - name: Deploy to Firebase Hosting
+        run: firebase deploy --only hosting --project nachtstation-die-ankunft --non-interactive

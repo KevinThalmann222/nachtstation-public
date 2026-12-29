@@ -109,7 +109,7 @@ function sign(label: string, width: number, height: number, patient = false) {
 export async function loadCorridor(scene: THREE.Scene, renderer: THREE.WebGLRenderer) {
   const loader = new GLTFLoader().setMeshoptDecoder(MeshoptDecoder);
   const [level, approach, staff, materials] = await Promise.all([
-    loader.loadAsync(assets + 'models/corridor.glb?v=3'),
+    loader.loadAsync(assets + 'models/corridor.glb?v=6'),
     loader.loadAsync(assets + 'models/ward-approach.glb'),
     loader.loadAsync(assets + 'models/staff-room.glb?v=2'),
     createMaterials(renderer, assets),
@@ -148,13 +148,22 @@ export async function loadCorridor(scene: THREE.Scene, renderer: THREE.WebGLRend
   const left = level.scene.getObjectByName('WardHingeLeft');
   const right = level.scene.getObjectByName('WardHingeRight');
   const staffHinge = level.scene.getObjectByName('StaffHinge');
-  if (!spawn || !floor || !left || !right || !staffHinge || !colliders.length) throw new Error('Unvollständige GLB-Leveldaten');
+  const archiveHinge = level.scene.getObjectByName('ArchiveHinge');
+  const archiveLock = level.scene.getObjectByName('ArchiveLock');
+  if (!spawn || !floor || !left || !right || !staffHinge || !archiveHinge || !archiveLock || !colliders.length) {
+    throw new Error('Unvollständige GLB-Leveldaten');
+  }
   const hinges: [THREE.Object3D, THREE.Object3D] = [left, right];
+  const wheelCollider = approach.scene.getObjectByName('wheelchair_01_collision');
+  const wheelchair = approach.scene.getObjectByName('wheelchair_01')?.parent;
+  if (!wheelchair || !Array.isArray(wheelCollider?.userData.colliderSize)) {
+    throw new Error('Das Rollstuhlmodell oder seine Kollision fehlt.');
+  }
   scene.add(approach.scene, staff.scene);
   for (const props of [approach.scene, staff.scene]) {
     props.updateMatrixWorld(true);
     props.traverse(object => {
-      if (Array.isArray(object.userData.colliderSize)) {
+      if (object !== wheelCollider && Array.isArray(object.userData.colliderSize)) {
         colliders.push({ center: object.getWorldPosition(new THREE.Vector3()), size: object.userData.colliderSize });
       }
       if (!(object instanceof THREE.Mesh)) return;
@@ -172,5 +181,6 @@ export async function loadCorridor(scene: THREE.Scene, renderer: THREE.WebGLRend
   decorateWalls(scene);
   void loadWallDetails(scene).catch(error => console.warn('Wanddetails nicht verfügbar', error));
   return { colliders, spawn: spawn.getWorldPosition(new THREE.Vector3()), floor, fixtureMounts, materials, hinges,
-    staffHinge, staffRoom: staff.scene };
+    staffHinge, staffRoom: staff.scene, archiveHinge, archiveLock,
+    wheelchair: { model: wheelchair, size: wheelCollider.userData.colliderSize as number[] } };
 }

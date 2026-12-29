@@ -62,8 +62,8 @@ export async function createLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
   }
   const lamps = [...corridorLamps, ...ward.fixtures];
   const noisyFixture = corridorLamps[1];
-  const beamAngle = .255;
-  const flashlight = new THREE.SpotLight(0xffead1, flashlightIntensity, 18, beamAngle, .68, 2);
+  const beamAngle = .39;
+  const flashlight = new THREE.SpotLight(0xffead1, flashlightIntensity, 18, beamAngle, .88, 2);
   flashlight.name = 'Hand torch';
   flashlight.position.set(0, 0, -.116);
   flashlight.target.position.set(0, 0, -4);
@@ -143,6 +143,35 @@ export async function createLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
   generator.dispose();
 
   const roomShadows = lamps.map(lamp => lamp.spot);
+  const unpoweredMaterials = new Map<THREE.MeshStandardMaterial, { environment: number; emission: number }>();
+  const roomEnvironmentIntensity = scene.environmentIntensity;
+  let powerOff = false;
+  function cutPower() {
+    if (powerOff) return;
+    powerOff = true;
+    scene.environmentIntensity = 0;
+    scene.traverse(object => {
+      if (!(object instanceof THREE.Mesh)) return;
+      const materials = Array.isArray(object.material) ? object.material : [object.material];
+      for (const material of materials) {
+        if (!(material instanceof THREE.MeshStandardMaterial) || unpoweredMaterials.has(material)) continue;
+        unpoweredMaterials.set(material, { environment: material.envMapIntensity, emission: material.emissiveIntensity });
+        if (material.envMap) material.envMapIntensity = 0;
+        material.emissiveIntensity = 0;
+      }
+    });
+  }
+
+  function restorePower() {
+    if (!powerOff) return;
+    powerOff = false;
+    scene.environmentIntensity = roomEnvironmentIntensity;
+    for (const [material, state] of unpoweredMaterials) {
+      material.envMapIntensity = state.environment;
+      material.emissiveIntensity = state.emission;
+    }
+    unpoweredMaterials.clear();
+  }
 
   let mirrorQuality = 0;
   let shadowBudget = 2;
@@ -195,9 +224,9 @@ export async function createLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
     for (const [index, lamp] of lamps.entries()) {
       const cycle = (time + index * 2.17) % (8.5 + index * .43);
       const stagedOutput = corridorOutput?.(lamp.spot.position);
-      let output = stagedOutput ?? 1;
+      let output = powerOff ? 0 : (stagedOutput ?? 1);
       // Brief ballast dropouts with a dim recovery pulse.
-      if (stagedOutput === undefined && lamp.faulty && !reduceMotion.matches) {
+      if (!powerOff && stagedOutput === undefined && lamp.faulty && !reduceMotion.matches) {
         output = .93 + .04 * Math.sin(time * 21.3 + index);
         if (lamp === noisyFixture) {
           const burst = (time + 2.17) % 7.8;
@@ -227,7 +256,8 @@ export async function createLighting(scene: THREE.Scene, renderer: THREE.WebGLRe
     enabled: { value: 0 },
   };
   return {
-    flashlight, isFlashlightOn, setFlashlight, setQuality, update, volumeLights, fogColors,
+    flashlight, isFlashlightOn, setFlashlight, cutPower, restorePower, isPowerOff: () => powerOff,
+    setQuality, update, volumeLights, fogColors,
     corridorLampPositions: corridorLamps.map(lamp => lamp.spot.position),
     reflection: corridorMirror.target, reflectionProjection: corridorMirror.projection,
     wardMirrorTarget: wardMirror.target, wardReflection,
@@ -241,11 +271,11 @@ function makeBeamProfile(angle: number) {
     for (let x = 0; x < size; x++) {
       const u = (x + .5) / size * 2 - 1;
       const v = (y + .5) / size * 2 - 1;
-      const lensAngle = Math.atan(Math.hypot(u * 1.015, v) * Math.tan(angle));
+      const lensAngle = Math.atan(Math.hypot(u * 1.025, v * .98) * Math.tan(angle));
       const r = lensAngle / angle;
-      const core = .72 * Math.exp(-r * r * 2.7);
-      const spill = .23 * Math.exp(-r * r * .8);
-      const falloff = 1 - THREE.MathUtils.smoothstep(r, .65, 1);
+      const core = .41 * Math.exp(-r * r * 1.55);
+      const spill = .56 * Math.exp(-r * r * .36);
+      const falloff = 1 - THREE.MathUtils.smoothstep(r, .42, 1.04);
       const i = (y * size + x) * 4;
       const value = Math.round(255 * (core + spill) * falloff);
       values.set([value, value, value, 255], i);

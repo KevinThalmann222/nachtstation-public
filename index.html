@@ -31,6 +31,7 @@
           <div><dt>Shift / Strg</dt><dd>Rennen / Schleichen</dd></div>
           <div><dt>F / Esc</dt><dd>Licht / Pause</dd></div>
           <div><dt>E</dt><dd>Interagieren</dd></div>
+          <div><dt>Q</dt><dd>Fund ansehen</dd></div>
         </dl>
       </div>
     </section>
@@ -38,7 +39,7 @@
       <span class="door-prompt" id="door-prompt" hidden><kbd>E</kbd> Tür öffnen</span>
       <span class="door-prompt" id="evidence-prompt" hidden><kbd>E</kbd><span></span></span>
       <aside class="photo-panel" id="photo-panel" aria-labelledby="photo-title" hidden>
-        <img alt="Verblasstes Foto einer Frau am Fenster">
+        <figure class="photo-print"><img alt="Verblasstes Foto einer Frau am Fenster"><figcaption>7</figcaption></figure>
         <div>
           <p>Station 03 · Bett 04</p>
           <h2 id="photo-title">Mara</h2>
@@ -60,12 +61,21 @@
             </tbody>
           </table>
           <p class="handwritten">Band im Spind lassen.</p>
+          <p class="handwritten">Korrektur · Übergabeliste <s>2</s> <strong>1</strong></p>
           <span><kbd>E</kbd> Dienstplan zurücklegen</span>
         </div>
+      </aside>
+      <aside class="photo-panel roster-panel archive-panel" id="archive-panel" aria-label="Zahlenschloss Archiv B" hidden>
+        <p>Archiv B</p>
+        <div class="archive-order">▣ Foto · ▥ Wand · ▤ Plan</div>
+        <output id="archive-digits" aria-label="Eingegebene Ziffern">– – –</output>
+        <p id="archive-status" role="status">Drei Ziffern eingeben.</p>
+        <span><kbd>0–9</kbd> Eingeben · <kbd>Enter</kbd> Öffnen · <kbd>E</kbd> Schließen</span>
       </aside>
       <p class="tape-subtitle" id="tape-subtitle" hidden></p>
       <span class="indicator" id="archive-hint" hidden>Archiv B · Schrank 7</span>
       <span class="indicator" id="staff-key" hidden>Personalschlüssel</span>
+      <span class="indicator" id="photo-pocket" hidden>Q · Foto ansehen</span>
       <span class="indicator" id="light-state">F · Licht an</span>
     </div>
     <script type="module" src="/src/main.ts"></script>

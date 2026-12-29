@@ -35,6 +35,7 @@ Die [vollständige Fassung](https://nachtstation-die-ankunft.web.app/) läuft ko
 | Shift / Strg | Sprinten / Schleichen |
 | F | Taschenlampe umschalten |
 | E | Türen, Funde und Kassette |
+| Q | Mitgenommenes Foto herausnehmen oder einstecken |
 | Esc | Pause |
 
 Wenn eine Browser-Einbettung die Mausbindung blockiert, schaltet das Spiel automatisch auf freie Maussteuerung um. Bewege die Maus im Spielfeld. Am Rand dreht sich die Kamera weiter.
@@ -49,5 +50,11 @@ npm run build
 ```
 
 Der öffentliche Quellstand lässt sich mit Node.js ab 22.12 bauen. Die drei von Atlas Kits stammenden F07-GLBs sind für die Veröffentlichung **innerhalb des Spiels auf Firebase** freigegeben. Ein vollständiger lokaler Spieltest mit `npm run dev` setzt dafür eigene, entsprechend berechtigte Dateien in `public/assets/models/` voraus. Für einen Spieltest ohne lokale Asset-Einrichtung nutze den Live-Link oben.
+
+Für einen erneuten Blender-Export des Flurs muss das CC0-Original der Stahltür unter `blender/sources/archive-door/security-door.glb` liegen. Download und Lizenz stehen im Asset-Register.
+
+## Veröffentlichung
+
+Ein Push auf `main` startet den Workflow [Publish Nachtstation to Firebase](https://github.com/KevinThalmann222/nachtstation-public/actions/workflows/firebase-hosting.yml). GitHub Actions holt die drei F07-Laufzeitdateien aus einem privaten Asset-Repository, baut das Spiel und veröffentlicht es auf Firebase Hosting. Der Workflow meldet sich mit GitHub OIDC bei Google Cloud an. Die öffentliche Spieladresse bleibt bei Updates gleich.
 
 [Spielentwurf](GAME_DESIGN.md) · [Roadmap](ROADMAP.md) · [Asset-Register](ASSET_REGISTRY.json) · [Drittanbieter-Lizenzen](THIRD_PARTY_LICENSES.md)
